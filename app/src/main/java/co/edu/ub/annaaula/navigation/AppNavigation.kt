@@ -4,16 +4,19 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import co.edu.ub.annaaula.core.ui.moduloCrud
-import co.edu.ub.annaaula.modulos.Modulos
-import co.edu.ub.annaaula.modulos.consultas.ui.ConsultasViewModel
-import co.edu.ub.annaaula.modulos.docentes.ui.DocentesViewModel
-import co.edu.ub.annaaula.modulos.escuelas.ui.EscuelasViewModel
-import co.edu.ub.annaaula.modulos.estudiantes.ui.EstudiantesViewModel
-import co.edu.ub.annaaula.modulos.grupos.ui.GruposViewModel
-import co.edu.ub.annaaula.modulos.materias.ui.MateriasViewModel
-import co.edu.ub.annaaula.modulos.tareas.ui.TareasViewModel
+import co.edu.ub.annaaula.ui.screens.InicioScreen
+import co.edu.ub.annaaula.ui.viewModel.ConsultasViewModel
+import co.edu.ub.annaaula.ui.viewModel.DocentesViewModel
+import co.edu.ub.annaaula.ui.viewModel.EscuelasViewModel
+import co.edu.ub.annaaula.ui.viewModel.EstudiantesViewModel
+import co.edu.ub.annaaula.ui.viewModel.GruposViewModel
+import co.edu.ub.annaaula.ui.viewModel.MateriasViewModel
+import co.edu.ub.annaaula.ui.viewModel.TareasViewModel
 
+/**
+ * Mapa de pantallas de la app. Empieza en "inicio" (el menú con los 7 módulos) y desde ahí
+ * cada módulo abre sus 3 pantallas: lista, detalle y formulario (ver NavegacionModulo.kt).
+ */
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
