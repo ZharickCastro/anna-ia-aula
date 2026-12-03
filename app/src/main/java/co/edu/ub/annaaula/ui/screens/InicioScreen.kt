@@ -55,14 +55,16 @@ import co.edu.ub.annaaula.ui.theme.Verde
  *  - saludo de Anna con el nombre de quien entró,
  *  - accesos rápidos (chat, biblioteca, mis consultas o panel docente),
  *  - preguntas para empezar, que abren el chat con la pregunta escrita,
- *  - "Gestión del aula": los 7 módulos en una cuadrícula de 2 columnas (LazyVerticalGrid).
+ *  - "Gestión del aula" (solo docente y administrador): los 7 módulos en una cuadrícula de 2 columnas.
  * El menú ☰ de la barra lleva a todas las secciones y a Salir.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun InicioScreen(
     nombre: String,
-    esDocente: Boolean,
+    rolTexto: String,
+    esEstudiante: Boolean,
+    esAdmin: Boolean,
     modulos: List<InfoModulo>,
     onModulo: (InfoModulo) -> Unit,
     onDestino: (DestinoMenu) -> Unit,
@@ -73,9 +75,9 @@ fun InicioScreen(
         topBar = {
             BarraSuperior(
                 titulo = "Anna IA Aula",
-                subtitulo = "${if (esDocente) "Docente" else "Estudiante"} · $nombre",
+                subtitulo = "$rolTexto · $nombre",
                 imagen = R.drawable.anna_avatar,
-                acciones = { MenuAnna(esDocente, onDestino) }
+                acciones = { MenuAnna(esEstudiante, esAdmin, onDestino) }
             )
         }
     ) { innerPadding ->
@@ -96,8 +98,13 @@ fun InicioScreen(
                 AccesoRapido(DestinoMenu.BIBLIOTECA, "Contenido por materia, sin conexión.") { onDestino(DestinoMenu.BIBLIOTECA) }
             }
             item {
-                val destino = if (esDocente) DestinoMenu.PANEL_DOCENTE else DestinoMenu.MIS_CONSULTAS
-                AccesoRapido(destino, if (esDocente) "Lo que preguntó tu grupo." else "Tu historial de preguntas.") { onDestino(destino) }
+                // Cada rol ve su acceso: historial (estudiante), panel (docente) o cuentas (administrador).
+                val (destino, detalle) = when {
+                    esEstudiante -> DestinoMenu.MIS_CONSULTAS to "Tu historial de preguntas."
+                    esAdmin -> DestinoMenu.CUENTAS to "Usuarios y contraseñas de los docentes."
+                    else -> DestinoMenu.PANEL_DOCENTE to "Lo que preguntó tu grupo."
+                }
+                AccesoRapido(destino, detalle) { onDestino(destino) }
             }
 
             item(span = { GridItemSpan(2) }) { Titulo("Preguntas para empezar") }
@@ -109,14 +116,17 @@ fun InicioScreen(
                 }
             }
 
-            item(span = { GridItemSpan(2) }) { Titulo("Gestión del aula") }
-            items(modulos, key = { it.ruta }, span = { modulo ->
-                GridItemSpan(if (modulo.ruta == "consultas") 2 else 1)
-            }) { modulo ->
-                if (modulo.ruta == "consultas") {
-                    TarjetaConsultas(modulo) { onModulo(modulo) }
-                } else {
-                    TarjetaModulo(modulo) { onModulo(modulo) }
+            // Gestión del aula: solo docentes y administrador (el servidor tampoco deja a un estudiante).
+            if (!esEstudiante) {
+                item(span = { GridItemSpan(2) }) { Titulo("Gestión del aula") }
+                items(modulos, key = { it.ruta }, span = { modulo ->
+                    GridItemSpan(if (modulo.ruta == "consultas") 2 else 1)
+                }) { modulo ->
+                    if (modulo.ruta == "consultas") {
+                        TarjetaConsultas(modulo) { onModulo(modulo) }
+                    } else {
+                        TarjetaModulo(modulo) { onModulo(modulo) }
+                    }
                 }
             }
         }
