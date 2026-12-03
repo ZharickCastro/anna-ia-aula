@@ -90,6 +90,25 @@ mismo orden (secciones numeradas en el código):
 Las relaciones entre módulos se ven en el detalle: por ejemplo, una escuela muestra sus docentes y grupos, y el
 servidor no deja borrarla mientras los tenga.
 
+## Pantallas del aula (diseño de Ronaldo, con datos reales)
+
+Al abrir la app se entra como **estudiante** o **docente**, eligiendo el nombre de la lista real del servidor.
+Desde el menú ☰ del inicio se llega a:
+
+| Pantalla | De dónde salen los datos | ViewModel |
+|---|---|---|
+| Ingreso | `GET /api/v1/estudiantes` o `/docentes` | `SesionViewModel` (uno para toda la app) |
+| Chat con Anna | `POST /api/v1/consultas`: cada pregunta queda guardada con la respuesta y sus fuentes | `ChatViewModel` |
+| Mis consultas (estudiante) | `GET /api/v1/consultas?estudianteId=` | `MisConsultasViewModel` |
+| Biblioteca | `GET /api/v1/materias?q=`: las materias registradas en el módulo Materias | `BibliotecaViewModel` |
+| Panel docente | `grupos?docenteId=` -> `estudiantes?grupoId=` -> `consultas?estudianteId=` | `PanelDocenteViewModel` |
+| Configuración | `GET /health` (biblioteca y Anna encendidas) y tamaño de letra de toda la app | `ConfiguracionViewModel` |
+| Ayuda | Preguntas frecuentes (texto fijo) | — |
+
+El estado de `/health` sigue las mismas capas que los módulos: `ServidorApi` -> `ServidorRepositoryImpl` ->
+`ConsultarEstadoServidorUseCase` -> `ConfiguracionViewModel`. El ícono de la app, el tejido wayúu
+(`ui/components/Aula.kt` -> `Tejido`, `TarjetaAula`, `MenuAnna`) y los colores por materia vienen del diseño de Ronaldo.
+
 ## Imágenes y diseño (lo visto en la clase de la galería de fotos)
 
 Las ilustraciones son las mismas de la aplicación web de Anna IA (Anna, la ranchería y las materias) y están en
