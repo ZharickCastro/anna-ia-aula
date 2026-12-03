@@ -1,6 +1,7 @@
 package co.edu.ub.annaaula.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,11 +19,16 @@ import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Key
+import androidx.compose.material.icons.outlined.ManageAccounts
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,6 +41,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.R
 import co.edu.ub.annaaula.ui.theme.BordeArena
@@ -81,21 +90,27 @@ enum class DestinoMenu(val texto: String, val icono: ImageVector) {
     BIBLIOTECA("Biblioteca", Icons.AutoMirrored.Outlined.MenuBook),
     MIS_CONSULTAS("Mis consultas", Icons.Outlined.History),
     PANEL_DOCENTE("Panel docente", Icons.Outlined.Dashboard),
+    CUENTAS("Cuentas de docentes", Icons.Outlined.ManageAccounts),
+    CAMBIAR_CLAVE("Cambiar contraseña", Icons.Outlined.Key),
     CONFIGURACION("Configuración", Icons.Outlined.Settings),
     AYUDA("Ayuda", Icons.Outlined.HelpOutline),
     SALIR("Salir", Icons.AutoMirrored.Outlined.Logout)
 }
 
 /**
- * Menú (☰) de la barra superior. El estudiante ve "Mis consultas"; el docente, "Panel docente".
+ * Menú (☰) de la barra superior, según el rol:
+ * estudiante -> Mis consultas · docente -> Panel docente y Cambiar contraseña ·
+ * administrador -> Cuentas de docentes y Cambiar contraseña.
  */
 @Composable
-fun MenuAnna(esDocente: Boolean, onDestino: (DestinoMenu) -> Unit) {
+fun MenuAnna(esEstudiante: Boolean, esAdmin: Boolean, onDestino: (DestinoMenu) -> Unit) {
     var abierto by remember { mutableStateOf(false) }
     val destinos = DestinoMenu.entries.filter {
         when (it) {
-            DestinoMenu.MIS_CONSULTAS -> !esDocente
-            DestinoMenu.PANEL_DOCENTE -> esDocente
+            DestinoMenu.MIS_CONSULTAS -> esEstudiante
+            DestinoMenu.PANEL_DOCENTE -> !esEstudiante && !esAdmin
+            DestinoMenu.CUENTAS -> esAdmin
+            DestinoMenu.CAMBIAR_CLAVE -> !esEstudiante
             else -> true
         }
     }
@@ -116,4 +131,30 @@ fun MenuAnna(esDocente: Boolean, onDestino: (DestinoMenu) -> Unit) {
             }
         }
     }
+}
+
+/**
+ * Campo de contraseña: se ve con puntos y tiene un ojo para mostrarla.
+ * KeyboardType.Password evita que el teclado la guarde o la sugiera.
+ */
+@Composable
+fun CampoClave(valor: String, onCambio: (String) -> Unit, etiqueta: String, modifier: Modifier = Modifier) {
+    var visible by remember { mutableStateOf(false) }
+    OutlinedTextField(
+        value = valor,
+        onValueChange = onCambio,
+        label = { Text(etiqueta) },
+        singleLine = true,
+        visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
+        trailingIcon = {
+            IconButton(onClick = { visible = !visible }) {
+                Icon(
+                    if (visible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                    contentDescription = if (visible) "Ocultar contraseña" else "Mostrar contraseña"
+                )
+            }
+        },
+        modifier = modifier.fillMaxWidth()
+    )
 }

@@ -1,21 +1,44 @@
 package co.edu.ub.annaaula.state
 
-/** Quién usa la app. El docente además ve el Panel docente. */
+import co.edu.ub.annaaula.domain.model.RolUsuario
+import co.edu.ub.annaaula.domain.model.Sesion
+
+/** Pestaña de la pantalla de ingreso. El administrador (rector) entra por "Docente" con su usuario. */
 enum class Rol(val texto: String) { ESTUDIANTE("Estudiante"), DOCENTE("Docente") }
 
 /**
- * Sesión de la app: con qué rol entró la persona y quién es. Las personas NO se escriben a mano:
- * se eligen de los estudiantes o docentes reales que están en el servidor.
+ * Estado de la sesión de toda la app.
+ * - Estudiante: elige su nombre de la lista del servidor (sin contraseña: solo puede preguntar y ver lo suyo).
+ * - Docente o administrador: usuario y contraseña, verificados en el servidor.
  */
 data class SesionUiState(
+    // Pantalla de ingreso
     val rol: Rol = Rol.ESTUDIANTE,
-    val personas: List<Opcion> = emptyList(),   // estudiantes o docentes del servidor
-    val personaId: Int? = null,                 // la persona elegida
-    val cargando: Boolean = false,
+    val estudiantes: List<Opcion> = emptyList(),
+    val estudianteElegido: Int? = null,
+    val usuario: String = "",
+    val clave: String = "",
+    val cargando: Boolean = false,     // trayendo la lista de estudiantes
+    val ingresando: Boolean = false,   // esperando la respuesta del servidor
     val error: String? = null,
-    val iniciada: Boolean = false,              // ya tocó "Entrar"
-    val escalaTexto: Float = 1f                 // tamaño de letra (Configuración)
+
+    // Sesión abierta
+    val restaurando: Boolean = true,   // revisando si quedó una sesión guardada en el celular
+    val sesion: Sesion? = null,
+    val escalaTexto: Float = 1f        // tamaño de letra (Configuración)
 ) {
-    val nombre: String get() = personas.find { it.id == personaId }?.nombre.orEmpty()
-    val esDocente: Boolean get() = rol == Rol.DOCENTE
+    val iniciada: Boolean get() = sesion != null
+    val nombre: String get() = sesion?.nombre.orEmpty()
+    val esEstudiante: Boolean get() = sesion?.rol == RolUsuario.ESTUDIANTE
+    val esAdmin: Boolean get() = sesion?.rol == RolUsuario.ADMIN
+    /** Docente o administrador: pueden usar los 7 módulos. */
+    val esDocente: Boolean get() = sesion != null && !esEstudiante
+    /** El id del estudiante o del docente que entró (para Mis consultas y el Panel docente). */
+    val personaId: Int? get() = if (esEstudiante) sesion?.estudianteId else sesion?.docenteId
+    val rolTexto: String get() = when (sesion?.rol) {
+        RolUsuario.ADMIN -> "Administrador"
+        RolUsuario.DOCENTE -> "Docente"
+        else -> "Estudiante"
+    }
+    val nombreElegido: String get() = estudiantes.find { it.id == estudianteElegido }?.nombre.orEmpty()
 }

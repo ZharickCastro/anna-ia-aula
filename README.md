@@ -92,12 +92,14 @@ servidor no deja borrarla mientras los tenga.
 
 ## Pantallas del aula (diseño de Ronaldo, con datos reales)
 
-Al abrir la app se entra como **estudiante** o **docente**, eligiendo el nombre de la lista real del servidor.
-Desde el menú ☰ del inicio se llega a:
+Al abrir la app se entra como **estudiante** (eligiendo su nombre) o como **docente** (usuario y contraseña).
+Ver la sección *Seguridad: ingreso por roles*. Desde el menú ☰ del inicio se llega a:
 
 | Pantalla | De dónde salen los datos | ViewModel |
 |---|---|---|
-| Ingreso | `GET /api/v1/estudiantes` o `/docentes` | `SesionViewModel` (uno para toda la app) |
+| Ingreso | `GET /api/v1/auth/estudiantes`, `POST /auth/estudiante` o `POST /auth/login` | `SesionViewModel` (uno para toda la app) |
+| Cuentas de docentes (administrador) | `GET/POST /api/v1/auth/usuarios`, `PUT /auth/usuarios/{id}/clave`, `DELETE` | `CuentasViewModel` |
+| Cambiar contraseña (docente y administrador) | `PUT /api/v1/auth/clave` | `CambiarClaveViewModel` |
 | Chat con Anna | `POST /api/v1/consultas`: cada pregunta queda guardada con la respuesta y sus fuentes | `ChatViewModel` |
 | Mis consultas (estudiante) | `GET /api/v1/consultas?estudianteId=` | `MisConsultasViewModel` |
 | Biblioteca | `GET /api/v1/materias?q=`: las materias registradas en el módulo Materias | `BibliotecaViewModel` |
@@ -108,6 +110,37 @@ Desde el menú ☰ del inicio se llega a:
 El estado de `/health` sigue las mismas capas que los módulos: `ServidorApi` -> `ServidorRepositoryImpl` ->
 `ConsultarEstadoServidorUseCase` -> `ConfiguracionViewModel`. El ícono de la app, el tejido wayúu
 (`ui/components/Aula.kt` -> `Tejido`, `TarjetaAula`, `MenuAnna`) y los colores por materia vienen del diseño de Ronaldo.
+
+## Seguridad: ingreso por roles (funciona sin internet)
+
+La escuela no tiene internet, así que no hay correo de recuperación ni inicio con Google: todo vive en el
+servidor del aula.
+
+| Rol | Cómo entra | Qué puede hacer |
+|---|---|---|
+| Estudiante | Elige su nombre (sin contraseña, son niños) | Chat, Biblioteca y **sus** consultas. El servidor fuerza su `estudianteId`: no puede ver ni borrar las de otros |
+| Docente | Usuario y contraseña | Todos los módulos, Panel docente, cambiar su contraseña |
+| Administrador (rector) | Usuario y contraseña | Lo del docente + crear cuentas de docentes, restablecer contraseñas y eliminarlas |
+
+Cómo se protege (en el servidor, `modulos/auth.js`):
+- **Contraseñas cifradas**: `scrypt` con una **sal** aleatoria por usuario; se comparan con `timingSafeEqual`.
+  Nunca se guardan ni viajan de vuelta tal cual.
+- **Sesión con token**: al entrar el servidor entrega un token aleatorio que vence a las 8 horas.
+  La app lo guarda en `SharedPreferences` (`data/local/SesionLocal.kt`), nunca la contraseña.
+- **Bloqueo**: 5 contraseñas malas seguidas bloquean la cuenta 5 minutos.
+- **Mismo mensaje** para usuario inexistente y contraseña mala (no se revela qué usuarios existen).
+- **Todo pasa por el servidor**: aunque alguien modifique la app, el servidor responde 401 sin sesión y 403 si
+  un estudiante intenta algo de docentes.
+
+En la app:
+- `data/remote/AutorizacionInterceptor.kt` agrega `Authorization: Bearer <token>` a cada petición; si el servidor
+  responde 401 avisa por `SesionLocal.vencida` y `SesionViewModel` devuelve a la pantalla de ingreso.
+- Al abrir la app se restaura la sesión guardada con `GET /auth/sesion` (`RestaurarSesionUseCase`).
+- El menú y el inicio se arman según el rol (`MenuAnna`, `InicioScreen`): el estudiante no ve "Gestión del aula".
+- Capas: `AuthApi` -> `AuthRepositoryImpl` -> casos de uso en `domain/usecase/auth` y `domain/usecase/cuentas` -> ViewModels.
+
+La primera cuenta de administrador se crea en el PC del servidor: `node cuentas.js crear-admin <usuario> <contraseña>`
+(también `restablecer` y `listar`).
 
 ## Imágenes y diseño (lo visto en la clase de la galería de fotos)
 
@@ -131,7 +164,8 @@ ilustración para esa materia, se muestra su inicial).
 
 ## Cómo correrla
 
-1. Encender el servidor de Anna IA en el PC (`node server.js`, puerto 3000).
+1. Encender el servidor de Anna IA en el PC (`node server.js`, puerto 3000). La primera vez, crear la cuenta del
+   administrador con `node cuentas.js crear-admin <usuario> <contraseña>`.
 2. Abrir este proyecto en Android Studio y correrlo en el emulador: la app usa `http://10.0.2.2:3000/`.
 3. En un celular físico: cambiar `BASE_URL` en `di/NetworkModule.kt` por la IP del PC y agregarla
    en `res/xml/network_security_config.xml`.

@@ -16,18 +16,23 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import co.edu.ub.annaaula.ui.components.DestinoMenu
+import co.edu.ub.annaaula.ui.components.Cargando
 import co.edu.ub.annaaula.ui.screens.AyudaScreen
+import co.edu.ub.annaaula.ui.screens.CambiarClaveScreen
 import co.edu.ub.annaaula.ui.screens.BibliotecaScreen
 import co.edu.ub.annaaula.ui.screens.ChatScreen
 import co.edu.ub.annaaula.ui.screens.ConfiguracionScreen
+import co.edu.ub.annaaula.ui.screens.CuentasScreen
 import co.edu.ub.annaaula.ui.screens.IngresoScreen
 import co.edu.ub.annaaula.ui.screens.InicioScreen
 import co.edu.ub.annaaula.ui.screens.MisConsultasScreen
 import co.edu.ub.annaaula.ui.screens.PanelDocenteScreen
 import co.edu.ub.annaaula.ui.viewModel.BibliotecaViewModel
+import co.edu.ub.annaaula.ui.viewModel.CambiarClaveViewModel
 import co.edu.ub.annaaula.ui.viewModel.ChatViewModel
 import co.edu.ub.annaaula.ui.viewModel.ConfiguracionViewModel
 import co.edu.ub.annaaula.ui.viewModel.ConsultasViewModel
+import co.edu.ub.annaaula.ui.viewModel.CuentasViewModel
 import co.edu.ub.annaaula.ui.viewModel.DocentesViewModel
 import co.edu.ub.annaaula.ui.viewModel.EscuelasViewModel
 import co.edu.ub.annaaula.ui.viewModel.EstudiantesViewModel
@@ -40,7 +45,8 @@ import co.edu.ub.annaaula.ui.viewModel.TareasViewModel
 
 /**
  * Mapa de pantallas de la app.
- *   ingreso -> inicio -> chat, biblioteca, mis consultas, panel docente, configuración, ayuda
+ *   ingreso -> inicio -> chat, biblioteca, mis consultas, panel docente, cuentas, cambiar contraseña,
+ *                        configuración, ayuda
  *                     -> los 7 módulos (lista, detalle y formulario, ver NavegacionModulo.kt)
  * La sesión (SesionViewModel) se pide AQUÍ, fuera del NavHost: así es una sola para toda la app.
  */
@@ -50,6 +56,18 @@ fun AppNavigation() {
     val sesionViewModel: SesionViewModel = hiltViewModel()
     val sesion by sesionViewModel.uiState.collectAsStateWithLifecycle()
 
+    // La pantalla sigue a la sesión: al entrar (o al abrir la app con una sesión guardada) va al
+    // inicio; al salir o cuando la sesión vence, vuelve al ingreso y se borra el historial de pantallas.
+    LaunchedEffect(sesion.iniciada, sesion.restaurando) {
+        if (sesion.restaurando) return@LaunchedEffect
+        val actual = navController.currentDestination?.route
+        if (sesion.iniciada && actual == "ingreso") {
+            navController.navigate("inicio") { popUpTo("ingreso") { inclusive = true } }
+        } else if (!sesion.iniciada && actual != null && actual != "ingreso") {
+            navController.navigate("ingreso") { popUpTo(0) { inclusive = true } }
+        }
+    }
+
     // Tamaño de letra elegido en Configuración: se aplica a TODAS las pantallas.
     val densidad = LocalDensity.current
     CompositionLocalProvider(LocalDensity provides Density(densidad.density, densidad.fontScale * sesion.escalaTexto)) {
@@ -57,29 +75,31 @@ fun AppNavigation() {
         NavHost(navController = navController, startDestination = "ingreso") {
 
             composable("ingreso") {
-                LaunchedEffect(Unit) { sesionViewModel.cargarPersonas() }
-                IngresoScreen(
-                    uiState = sesion,
-                    onRol = sesionViewModel::elegirRol,
-                    onPersona = sesionViewModel::elegirPersona,
-                    onReintentar = sesionViewModel::cargarPersonas,
-                    onEntrar = {
-                        sesionViewModel.entrar()
-                        // Se quita "ingreso" de la pila: "atrás" en el inicio cierra la app.
-                        navController.navigate("inicio") { popUpTo("ingreso") { inclusive = true } }
-                    },
-                    // Si la persona no está registrada, se abre el módulo para registrarla.
-                    onGestion = { navController.navigate(if (sesion.esDocente) "docentes_grafo" else "estudiantes_grafo") }
-                )
+                LaunchedEffect(Unit) { sesionViewModel.cargarEstudiantes() }
+                if (sesion.restaurando) {
+                    Cargando("Revisando tu sesión...")
+                } else {
+                    IngresoScreen(
+                        uiState = sesion,
+                        onRol = sesionViewModel::elegirRol,
+                        onEstudiante = sesionViewModel::elegirEstudiante,
+                        onUsuario = sesionViewModel::escribirUsuario,
+                        onClave = sesionViewModel::escribirClave,
+                        onReintentar = sesionViewModel::cargarEstudiantes,
+                        onEntrar = sesionViewModel::entrar
+                    )
+                }
             }
 
             composable("inicio") {
                 InicioScreen(
                     nombre = sesion.nombre,
-                    esDocente = sesion.esDocente,
+                    rolTexto = sesion.rolTexto,
+                    esEstudiante = sesion.esEstudiante,
+                    esAdmin = sesion.esAdmin,
                     modulos = Modulos.todos,
                     onModulo = { navController.navigate("${it.ruta}_grafo") },
-                    onDestino = { destino -> irA(navController, destino) { sesionViewModel.salir() } },
+                    onDestino = { destino -> irA(navController, destino, sesionViewModel::salir) },
                     onPregunta = { navController.navigate(rutaChat(it)) }
                 )
             }
@@ -160,6 +180,33 @@ fun AppNavigation() {
                 )
             }
 
+            composable("cuentas") {
+                val viewModel: CuentasViewModel = hiltViewModel()
+                val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+                CuentasScreen(
+                    uiState = uiState,
+                    onRetry = viewModel::cargar,
+                    onCrear = viewModel::crear,
+                    onRestablecer = viewModel::restablecer,
+                    onEliminar = viewModel::eliminar,
+                    onLimpiarDialogo = viewModel::limpiarDialogo,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
+            composable("cambiar_clave") {
+                val viewModel: CambiarClaveViewModel = hiltViewModel()
+                val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+                CambiarClaveScreen(
+                    uiState = uiState,
+                    onActual = viewModel::escribirActual,
+                    onNueva = viewModel::escribirNueva,
+                    onConfirmar = viewModel::escribirConfirmar,
+                    onGuardar = viewModel::guardar,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
             composable("ayuda") {
                 AyudaScreen(onBack = { navController.popBackStack() })
             }
@@ -179,18 +226,17 @@ fun AppNavigation() {
 /** Ruta del chat con una pregunta ya escrita (Uri.encode porque lleva espacios y tildes). */
 private fun rutaChat(pregunta: String) = "chat?pregunta=${Uri.encode(pregunta)}"
 
-/** A dónde lleva cada opción del menú. Salir borra la sesión y vuelve al ingreso. */
+/** A dónde lleva cada opción del menú. Salir cierra la sesión en el servidor y en el celular. */
 private fun irA(navController: NavHostController, destino: DestinoMenu, onSalir: () -> Unit) {
     when (destino) {
         DestinoMenu.CHAT -> navController.navigate(rutaChat(""))
         DestinoMenu.BIBLIOTECA -> navController.navigate("biblioteca")
         DestinoMenu.MIS_CONSULTAS -> navController.navigate("mis_consultas")
         DestinoMenu.PANEL_DOCENTE -> navController.navigate("panel_docente")
+        DestinoMenu.CUENTAS -> navController.navigate("cuentas")
+        DestinoMenu.CAMBIAR_CLAVE -> navController.navigate("cambiar_clave")
         DestinoMenu.CONFIGURACION -> navController.navigate("configuracion")
         DestinoMenu.AYUDA -> navController.navigate("ayuda")
-        DestinoMenu.SALIR -> {
-            onSalir()
-            navController.navigate("ingreso") { popUpTo(0) { inclusive = true } }
-        }
+        DestinoMenu.SALIR -> onSalir()   // AppNavigation vuelve al ingreso al ver la sesión cerrada
     }
 }

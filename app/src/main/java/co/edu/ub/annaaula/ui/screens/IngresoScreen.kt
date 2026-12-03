@@ -16,7 +16,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.R
 import co.edu.ub.annaaula.state.Rol
 import co.edu.ub.annaaula.state.SesionUiState
+import co.edu.ub.annaaula.ui.components.CampoClave
 import co.edu.ub.annaaula.ui.components.Cargando
 import co.edu.ub.annaaula.ui.components.MensajeError
 import co.edu.ub.annaaula.ui.components.Selector
@@ -42,17 +45,20 @@ import co.edu.ub.annaaula.ui.theme.NaranjaClaro
 import co.edu.ub.annaaula.ui.theme.TextoNaranja
 
 /**
- * Ingreso (diseño de Ronaldo): la persona dice si es estudiante o docente y elige su nombre
- * de la lista real del servidor. Si no aparece, un docente debe registrarla en Gestión del aula.
+ * Ingreso (diseño de Ronaldo):
+ * - Estudiante: elige su nombre de la lista del servidor. Sin contraseña, porque solo puede
+ *   preguntarle a Anna y ver lo suyo (el servidor no le deja hacer nada más).
+ * - Docente o administrador: usuario y contraseña, verificados en el servidor.
  */
 @Composable
 fun IngresoScreen(
     uiState: SesionUiState,
     onRol: (Rol) -> Unit,
-    onPersona: (Int) -> Unit,
+    onEstudiante: (Int) -> Unit,
+    onUsuario: (String) -> Unit,
+    onClave: (String) -> Unit,
     onReintentar: () -> Unit,
-    onEntrar: () -> Unit,
-    onGestion: () -> Unit
+    onEntrar: () -> Unit
 ) {
     Box(Modifier.fillMaxSize().background(Arena), contentAlignment = Alignment.Center) {
         // Fondo con la ilustración de inicio, muy suave para que el texto se lea bien.
@@ -111,30 +117,53 @@ fun IngresoScreen(
                     }
                 }
 
-                // Lista REAL de estudiantes o docentes (GET /api/v1/estudiantes o /docentes).
-                when {
-                    uiState.cargando -> Cargando("Buscando en el servidor...")
-                    uiState.error != null -> MensajeError(uiState.error, onReintentar)
-                    else -> Selector(
-                        etiqueta = "¿Quién eres?",
-                        textoSeleccionado = uiState.nombre,
-                        opciones = uiState.personas.map { it.id.toString() to it.nombre },
-                        onElegir = { onPersona(it.toInt()) },
-                        vacio = "No hay ${uiState.rol.texto.lowercase()}s registrados"
-                    )
+                when (uiState.rol) {
+                    // Lista pública: solo id, nombre y grupo (GET /api/v1/auth/estudiantes).
+                    Rol.ESTUDIANTE -> when {
+                        uiState.cargando -> Cargando("Buscando en el servidor...")
+                        uiState.estudiantes.isEmpty() && uiState.error != null -> MensajeError(uiState.error, onReintentar)
+                        else -> Selector(
+                            etiqueta = "¿Quién eres?",
+                            textoSeleccionado = uiState.nombreElegido,
+                            opciones = uiState.estudiantes.map { it.id.toString() to it.nombre },
+                            onElegir = { onEstudiante(it.toInt()) },
+                            vacio = "No hay estudiantes registrados"
+                        )
+                    }
+                    // Usuario y contraseña (POST /api/v1/auth/login).
+                    Rol.DOCENTE -> {
+                        OutlinedTextField(
+                            value = uiState.usuario,
+                            onValueChange = onUsuario,
+                            label = { Text("Usuario") },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        CampoClave(valor = uiState.clave, onCambio = onClave, etiqueta = "Contraseña")
+                    }
+                }
+
+                // Errores del servidor: "Usuario o contraseña incorrectos", "Demasiados intentos"...
+                if (uiState.error != null && !(uiState.rol == Rol.ESTUDIANTE && uiState.estudiantes.isEmpty())) {
+                    MensajeError(uiState.error)
                 }
 
                 Button(
                     onClick = onEntrar,
-                    enabled = uiState.personaId != null,
+                    enabled = !uiState.ingresando,
                     modifier = Modifier.fillMaxWidth()
-                ) { Text("Entrar") }
+                ) { Text(if (uiState.ingresando) "Entrando..." else "Entrar") }
             }
 
-            // Si la lista está vacía, se pueden registrar personas en los módulos.
-            androidx.compose.material3.TextButton(onClick = onGestion, modifier = Modifier.padding(top = 8.dp)) {
-                Text("¿No apareces? Ir a Gestión del aula")
-            }
+            // Sin internet no hay correo de recuperación: la contraseña la restablece el administrador.
+            Text(
+                text = if (uiState.rol == Rol.ESTUDIANTE) "¿No apareces? Pídele a tu docente que te registre."
+                else "¿Olvidaste tu contraseña? Pídele al administrador de la escuela que la restablezca.",
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 12.dp)
+            )
         }
     }
 }

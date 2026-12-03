@@ -1,5 +1,6 @@
 package co.edu.ub.annaaula.di
 
+import co.edu.ub.annaaula.data.repository.AuthRepositoryImpl
 import co.edu.ub.annaaula.data.repository.ConsultaRepositoryImpl
 import co.edu.ub.annaaula.data.repository.DocenteRepositoryImpl
 import co.edu.ub.annaaula.data.repository.EscuelaRepositoryImpl
@@ -8,6 +9,7 @@ import co.edu.ub.annaaula.data.repository.GrupoRepositoryImpl
 import co.edu.ub.annaaula.data.repository.MateriaRepositoryImpl
 import co.edu.ub.annaaula.data.repository.ServidorRepositoryImpl
 import co.edu.ub.annaaula.data.repository.TareaRepositoryImpl
+import co.edu.ub.annaaula.domain.repository.AuthRepository
 import co.edu.ub.annaaula.domain.repository.ConsultaRepository
 import co.edu.ub.annaaula.domain.repository.DocenteRepository
 import co.edu.ub.annaaula.domain.repository.EscuelaRepository
@@ -62,4 +64,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindServidorRepository(impl: ServidorRepositoryImpl): ServidorRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAuthRepository(impl: AuthRepositoryImpl): AuthRepository
 }
