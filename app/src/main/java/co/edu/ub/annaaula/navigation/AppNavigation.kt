@@ -13,6 +13,7 @@ import co.edu.ub.annaaula.modulos.estudiantes.ui.EstudiantesViewModel
 import co.edu.ub.annaaula.modulos.grupos.ui.GruposViewModel
 import co.edu.ub.annaaula.modulos.materias.ui.MateriasViewModel
 import co.edu.ub.annaaula.modulos.tareas.ui.TareasViewModel
+import co.edu.ub.annaaula.ui.InicioScreen
 
 @Composable
 fun AppNavigation() {
