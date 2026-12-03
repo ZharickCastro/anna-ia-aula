@@ -22,7 +22,8 @@ class MainActivity : ComponentActivity() {
         // Íconos de la barra de estado en blanco, porque la barra superior de la app es naranja.
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
         setContent {
-            MyApplicationTheme {
+            // Siempre en modo claro: el diseño del aula usa fondos de arena y tarjetas blancas.
+            MyApplicationTheme(darkTheme = false) {
                 AppNavigation()
             }
         }

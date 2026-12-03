@@ -6,6 +6,7 @@ import co.edu.ub.annaaula.data.repository.EscuelaRepositoryImpl
 import co.edu.ub.annaaula.data.repository.EstudianteRepositoryImpl
 import co.edu.ub.annaaula.data.repository.GrupoRepositoryImpl
 import co.edu.ub.annaaula.data.repository.MateriaRepositoryImpl
+import co.edu.ub.annaaula.data.repository.ServidorRepositoryImpl
 import co.edu.ub.annaaula.data.repository.TareaRepositoryImpl
 import co.edu.ub.annaaula.domain.repository.ConsultaRepository
 import co.edu.ub.annaaula.domain.repository.DocenteRepository
@@ -13,6 +14,7 @@ import co.edu.ub.annaaula.domain.repository.EscuelaRepository
 import co.edu.ub.annaaula.domain.repository.EstudianteRepository
 import co.edu.ub.annaaula.domain.repository.GrupoRepository
 import co.edu.ub.annaaula.domain.repository.MateriaRepository
+import co.edu.ub.annaaula.domain.repository.ServidorRepository
 import co.edu.ub.annaaula.domain.repository.TareaRepository
 import dagger.Binds
 import dagger.Module
@@ -56,4 +58,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindTareaRepository(impl: TareaRepositoryImpl): TareaRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindServidorRepository(impl: ServidorRepositoryImpl): ServidorRepository
 }

@@ -6,6 +6,7 @@ import co.edu.ub.annaaula.data.remote.EscuelaApi
 import co.edu.ub.annaaula.data.remote.EstudianteApi
 import co.edu.ub.annaaula.data.remote.GrupoApi
 import co.edu.ub.annaaula.data.remote.MateriaApi
+import co.edu.ub.annaaula.data.remote.ServidorApi
 import co.edu.ub.annaaula.data.remote.TareaApi
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
@@ -33,7 +34,7 @@ object NetworkModule {
      * - Celular físico: la IP del PC en la red Wi-Fi del aula, ej. "http://192.168.1.10:3000/"
      *   (agrégala también en res/xml/network_security_config.xml).
      */
-    private const val BASE_URL = "http://10.0.2.2:3000/"
+    const val BASE_URL = "http://10.0.2.2:3000/"
 
     @Provides
     @Singleton
@@ -85,4 +86,9 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideTareaApi(retrofit: Retrofit): TareaApi = retrofit.create(TareaApi::class.java)
+
+    // Estado del servidor (GET /health), para la pantalla de Configuración.
+    @Provides
+    @Singleton
+    fun provideServidorApi(retrofit: Retrofit): ServidorApi = retrofit.create(ServidorApi::class.java)
 }

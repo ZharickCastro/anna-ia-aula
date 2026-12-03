@@ -6,6 +6,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -19,6 +21,8 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -39,24 +43,39 @@ import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.R
 import co.edu.ub.annaaula.navigation.InfoModulo
 import co.edu.ub.annaaula.ui.components.BarraSuperior
+import co.edu.ub.annaaula.ui.components.DestinoMenu
+import co.edu.ub.annaaula.ui.components.MenuAnna
+import co.edu.ub.annaaula.ui.components.TarjetaAula
 import co.edu.ub.annaaula.ui.theme.Naranja
 import co.edu.ub.annaaula.ui.theme.NaranjaClaro
 import co.edu.ub.annaaula.ui.theme.Verde
 
 /**
- * Pantalla de inicio: saludo de Anna y los 7 módulos en una cuadrícula de 2 columnas
- * (LazyVerticalGrid, como la galería de fotos). La tarjeta de "Consultas a Anna" ocupa
- * las 2 columnas porque es el corazón del proyecto.
+ * Pantalla de inicio (une el diseño de Ronaldo con los módulos):
+ *  - saludo de Anna con el nombre de quien entró,
+ *  - accesos rápidos (chat, biblioteca, mis consultas o panel docente),
+ *  - preguntas para empezar, que abren el chat con la pregunta escrita,
+ *  - "Gestión del aula": los 7 módulos en una cuadrícula de 2 columnas (LazyVerticalGrid).
+ * El menú ☰ de la barra lleva a todas las secciones y a Salir.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun InicioScreen(modulos: List<InfoModulo>, onModulo: (InfoModulo) -> Unit) {
+fun InicioScreen(
+    nombre: String,
+    esDocente: Boolean,
+    modulos: List<InfoModulo>,
+    onModulo: (InfoModulo) -> Unit,
+    onDestino: (DestinoMenu) -> Unit,
+    onPregunta: (String) -> Unit
+) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
             BarraSuperior(
                 titulo = "Anna IA Aula",
-                subtitulo = "Servidor de la escuela · sin internet",
-                imagen = R.drawable.anna_avatar
+                subtitulo = "${if (esDocente) "Docente" else "Estudiante"} · $nombre",
+                imagen = R.drawable.anna_avatar,
+                acciones = { MenuAnna(esDocente, onDestino) }
             )
         }
     ) { innerPadding ->
@@ -69,9 +88,28 @@ fun InicioScreen(modulos: List<InfoModulo>, onModulo: (InfoModulo) -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // span = 2: el saludo ocupa todo el ancho
-            item(span = { GridItemSpan(2) }) { SaludoAnna() }
+            // span = 2: ocupa todo el ancho
+            item(span = { GridItemSpan(2) }) { SaludoAnna(nombre) { onDestino(DestinoMenu.CHAT) } }
 
+            item(span = { GridItemSpan(2) }) { Titulo("Accesos rápidos") }
+            item {
+                AccesoRapido(DestinoMenu.BIBLIOTECA, "Contenido por materia, sin conexión.") { onDestino(DestinoMenu.BIBLIOTECA) }
+            }
+            item {
+                val destino = if (esDocente) DestinoMenu.PANEL_DOCENTE else DestinoMenu.MIS_CONSULTAS
+                AccesoRapido(destino, if (esDocente) "Lo que preguntó tu grupo." else "Tu historial de preguntas.") { onDestino(destino) }
+            }
+
+            item(span = { GridItemSpan(2) }) { Titulo("Preguntas para empezar") }
+            item(span = { GridItemSpan(2) }) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    preguntasSugeridas.forEach { pregunta ->
+                        AssistChip(onClick = { onPregunta(pregunta) }, label = { Text(pregunta) })
+                    }
+                }
+            }
+
+            item(span = { GridItemSpan(2) }) { Titulo("Gestión del aula") }
             items(modulos, key = { it.ruta }, span = { modulo ->
                 GridItemSpan(if (modulo.ruta == "consultas") 2 else 1)
             }) { modulo ->
@@ -85,9 +123,24 @@ fun InicioScreen(modulos: List<InfoModulo>, onModulo: (InfoModulo) -> Unit) {
     }
 }
 
-/** Saludo con el logo de Anna IA en círculo sobre un degradado claro (contrasta con la barra naranja). */
 @Composable
-private fun SaludoAnna() {
+private fun Titulo(texto: String) {
+    Text(texto, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
+}
+
+/** Acceso rápido a una sección del aula. */
+@Composable
+private fun AccesoRapido(destino: DestinoMenu, detalle: String, onClick: () -> Unit) {
+    TarjetaAula(onClick = onClick) {
+        Icon(destino.icono, contentDescription = null, tint = Naranja)
+        Text(destino.texto, fontWeight = FontWeight.Bold)
+        Text(detalle, style = MaterialTheme.typography.bodySmall, minLines = 2)
+    }
+}
+
+/** Saludo con el logo de Anna IA y el nombre de quien entró en círculo sobre un degradado claro (contrasta con la barra naranja). */
+@Composable
+private fun SaludoAnna(nombre: String, onPreguntar: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -107,12 +160,13 @@ private fun SaludoAnna() {
                 .border(3.dp, Naranja, CircleShape)
         )
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("¡Hola! Soy Anna", color = Naranja, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("¡Hola, ${nombre.substringBefore(' ')}!", color = Naranja, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "Gestión del aula de los centros etnoeducativos de La Guajira, en el servidor de la escuela y sin internet.",
+                "Soy Anna IA. Te acompaño a aprender matemáticas, ciencias, español e historia, sin necesitar internet.",
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.bodyMedium
             )
+            Button(onClick = onPreguntar) { Text("Preguntar a Anna") }
         }
     }
 }
