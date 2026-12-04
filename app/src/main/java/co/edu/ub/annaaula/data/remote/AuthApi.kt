@@ -11,6 +11,7 @@ import co.edu.ub.annaaula.data.remote.response.SesionResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
+import retrofit2.http.Header
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
@@ -18,7 +19,7 @@ import retrofit2.http.Path
 
 /**
  * Autenticación (módulo de ingreso). El token de la sesión lo agrega AutorizacionInterceptor
- * a cada petición; aquí no se escribe en ningún lado.
+ * a cada petición, excepto al cerrar la sesión anterior.
  */
 interface AuthApi {
     // ---------- Ingreso (sin sesión) ----------
@@ -36,7 +37,7 @@ interface AuthApi {
     suspend fun sesion(): SesionResponse
 
     @POST("api/v1/auth/logout")
-    suspend fun logout(): Response<Unit>
+    suspend fun logout(@Header("Authorization") autorizacion: String): Response<Unit>
 
     @PUT("api/v1/auth/clave")
     suspend fun cambiarClave(@Body cuerpo: CambiarClaveRequest): SesionResponse
