@@ -35,7 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.navigation.InfoModulo
 import co.edu.ub.annaaula.navigation.Modulos
-import co.edu.ub.annaaula.state.CrudUiState
+import co.edu.ub.annaaula.ui.state.CrudUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.BurbujaAnna
 import co.edu.ub.annaaula.ui.components.Cargando

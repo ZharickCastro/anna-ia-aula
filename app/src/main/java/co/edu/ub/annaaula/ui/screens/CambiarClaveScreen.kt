@@ -14,7 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import co.edu.ub.annaaula.state.CambiarClaveUiState
+import co.edu.ub.annaaula.ui.state.CambiarClaveUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.CampoClave
 import co.edu.ub.annaaula.ui.components.Etiqueta

@@ -25,7 +25,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.R
-import co.edu.ub.annaaula.state.BibliotecaUiState
+import co.edu.ub.annaaula.ui.state.BibliotecaUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.CampoTexto
 import co.edu.ub.annaaula.ui.components.Cargando

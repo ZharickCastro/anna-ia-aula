@@ -15,7 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.R
-import co.edu.ub.annaaula.state.MisConsultasUiState
+import co.edu.ub.annaaula.ui.state.MisConsultasUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.Cargando
 import co.edu.ub.annaaula.ui.components.EncabezadoImagen

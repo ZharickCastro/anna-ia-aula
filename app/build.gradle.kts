@@ -1,4 +1,4 @@
-﻿plugins {
+plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.android.application)
@@ -16,6 +16,9 @@ android {
         minSdk = 24
         // 36: así Android 17 no exige el permiso nuevo de "red local" para hablar con el backend del PC
         targetSdk = 36
+        val urlAula = providers.gradleProperty("urlAula").orElse("http://10.0.2.2:3000/").get()
+        require(urlAula.matches(Regex("https?://[A-Za-z0-9.:-]+/")))
+        buildConfigField("String", "URL_AULA", "\"$urlAula\"")
         versionCode = 1
         versionName = "1.0"
 
@@ -34,6 +37,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures {
+        buildConfig = true
         compose = true
     }
 }

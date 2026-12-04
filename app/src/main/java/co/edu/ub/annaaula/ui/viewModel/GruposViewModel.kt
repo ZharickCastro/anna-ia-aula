@@ -2,18 +2,18 @@ package co.edu.ub.annaaula.ui.viewModel
 
 import co.edu.ub.annaaula.domain.model.Grupo
 import co.edu.ub.annaaula.domain.model.GrupoInput
-import co.edu.ub.annaaula.domain.usecase.docentes.ListarDocentesUseCase
-import co.edu.ub.annaaula.domain.usecase.escuelas.ListarEscuelasUseCase
-import co.edu.ub.annaaula.domain.usecase.estudiantes.ListarEstudiantesUseCase
-import co.edu.ub.annaaula.domain.usecase.grupos.ActualizarGrupoUseCase
-import co.edu.ub.annaaula.domain.usecase.grupos.CrearGrupoUseCase
-import co.edu.ub.annaaula.domain.usecase.grupos.EliminarGrupoUseCase
-import co.edu.ub.annaaula.domain.usecase.grupos.ListarGruposUseCase
-import co.edu.ub.annaaula.domain.usecase.grupos.ObtenerGrupoUseCase
-import co.edu.ub.annaaula.state.CampoForm
-import co.edu.ub.annaaula.state.Opcion
-import co.edu.ub.annaaula.state.SeccionRelacionada
-import co.edu.ub.annaaula.state.TipoCampo
+import co.edu.ub.annaaula.domain.usercase.ListarDocentesUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarEscuelasUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarEstudiantesUseCase
+import co.edu.ub.annaaula.domain.usercase.ActualizarGrupoUseCase
+import co.edu.ub.annaaula.domain.usercase.CrearGrupoUseCase
+import co.edu.ub.annaaula.domain.usercase.EliminarGrupoUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarGruposUseCase
+import co.edu.ub.annaaula.domain.usercase.ObtenerGrupoUseCase
+import co.edu.ub.annaaula.ui.state.CampoForm
+import co.edu.ub.annaaula.ui.state.Opcion
+import co.edu.ub.annaaula.ui.state.SeccionRelacionada
+import co.edu.ub.annaaula.ui.state.TipoCampo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 

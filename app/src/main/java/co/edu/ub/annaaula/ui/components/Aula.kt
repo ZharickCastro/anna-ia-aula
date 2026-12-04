@@ -88,6 +88,7 @@ fun TarjetaAula(
 enum class DestinoMenu(val texto: String, val icono: ImageVector) {
     CHAT("Preguntar a Anna", Icons.Outlined.AutoAwesome),
     BIBLIOTECA("Biblioteca", Icons.AutoMirrored.Outlined.MenuBook),
+    MIS_TAREAS("Mis tareas", Icons.Outlined.History),
     MIS_CONSULTAS("Mis consultas", Icons.Outlined.History),
     PANEL_DOCENTE("Panel docente", Icons.Outlined.Dashboard),
     CUENTAS("Cuentas de docentes", Icons.Outlined.ManageAccounts),
@@ -107,8 +108,8 @@ fun MenuAnna(esEstudiante: Boolean, esAdmin: Boolean, onDestino: (DestinoMenu) -
     var abierto by remember { mutableStateOf(false) }
     val destinos = DestinoMenu.entries.filter {
         when (it) {
-            DestinoMenu.MIS_CONSULTAS -> esEstudiante
-            DestinoMenu.PANEL_DOCENTE -> !esEstudiante && !esAdmin
+            DestinoMenu.MIS_TAREAS, DestinoMenu.MIS_CONSULTAS -> esEstudiante
+            DestinoMenu.PANEL_DOCENTE -> !esEstudiante
             DestinoMenu.CUENTAS -> esAdmin
             DestinoMenu.CAMBIAR_CLAVE -> !esEstudiante
             else -> true

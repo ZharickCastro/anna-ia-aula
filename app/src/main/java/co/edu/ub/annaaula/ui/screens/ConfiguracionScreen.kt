@@ -17,7 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import co.edu.ub.annaaula.state.ConfiguracionUiState
+import co.edu.ub.annaaula.ui.state.ConfiguracionUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.Cargando
 import co.edu.ub.annaaula.ui.components.Etiqueta

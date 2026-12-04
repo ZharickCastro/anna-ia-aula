@@ -10,7 +10,11 @@ data class Consulta(
     val fuentes: List<String>,
     val creadoEn: String,
     val actualizadoEn: String
-)
+) {
+    val sinRespuesta: Boolean
+        get() = respuesta.isNullOrBlank() || respuesta.startsWith("No encuentro esa información", true) ||
+            respuesta.startsWith("La biblioteca no está disponible", true)
+}
 
 /** Lo que se envía al crear o editar (POST y PUT). */
 data class ConsultaInput(

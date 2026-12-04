@@ -31,7 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.domain.model.Cuenta
 import co.edu.ub.annaaula.domain.model.RolUsuario
-import co.edu.ub.annaaula.state.CuentasUiState
+import co.edu.ub.annaaula.ui.state.CuentasUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.CampoClave
 import co.edu.ub.annaaula.ui.components.Cargando

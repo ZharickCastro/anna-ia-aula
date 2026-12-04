@@ -19,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import co.edu.ub.annaaula.state.PanelDocenteUiState
+import co.edu.ub.annaaula.ui.state.PanelDocenteUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.Cargando
 import co.edu.ub.annaaula.ui.components.MensajeError

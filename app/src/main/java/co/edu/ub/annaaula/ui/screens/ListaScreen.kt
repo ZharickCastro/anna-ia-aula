@@ -18,7 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.navigation.InfoModulo
-import co.edu.ub.annaaula.state.CrudUiState
+import co.edu.ub.annaaula.ui.state.CrudUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.CampoTexto
 import co.edu.ub.annaaula.ui.components.Cargando

@@ -10,7 +10,7 @@ import co.edu.ub.annaaula.domain.model.Estudiante
 import co.edu.ub.annaaula.domain.model.Grupo
 import co.edu.ub.annaaula.domain.model.Materia
 import co.edu.ub.annaaula.domain.model.Tarea
-import co.edu.ub.annaaula.state.Resumen
+import co.edu.ub.annaaula.ui.state.Resumen
 
 // Cómo se muestra cada registro en las listas (título, subtítulo y etiqueta de color).
 
