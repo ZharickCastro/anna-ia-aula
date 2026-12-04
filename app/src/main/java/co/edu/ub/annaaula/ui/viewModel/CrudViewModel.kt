@@ -60,7 +60,7 @@ abstract class CrudViewModel<T> : ViewModel() {
             _uiState.update { it.copy(cargando = true, error = null) }
             try {
                 val items = listar(uiState.value.busqueda.trim())
-                _uiState.update { it.copy(lista = items.map(::resumen), cargando = false) }
+                _uiState.update { it.copy(lista = items.map(::resumen), cargando = false, error = null) }
             } catch (e: Exception) {
                 _uiState.update { it.copy(cargando = false, error = e.mensajeUsuario()) }
             }
