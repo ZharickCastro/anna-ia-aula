@@ -1,5 +1,6 @@
 package co.edu.ub.annaaula.ui.screens
 
+import co.edu.ub.annaaula.ui.viewModel.CLAVE_MINIMA
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,7 +34,7 @@ fun CambiarClaveScreen(
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize().imePadding(),
-        topBar = { BarraSuperior("Cambiar contraseña", onBack, subtitulo = "Mínimo 6 caracteres") }
+        topBar = { BarraSuperior("Cambiar contraseña", onBack, subtitulo = "Mínimo $CLAVE_MINIMA caracteres") }
     ) { innerPadding ->
         Column(
             modifier = Modifier

@@ -20,7 +20,11 @@ import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.navigation.InfoModulo
 import co.edu.ub.annaaula.ui.state.CrudUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
-import co.edu.ub.annaaula.ui.components.CampoTexto
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import co.edu.ub.annaaula.ui.components.Cargando
 import co.edu.ub.annaaula.ui.components.EncabezadoImagen
 import co.edu.ub.annaaula.ui.components.MensajeError
@@ -57,18 +61,32 @@ fun ListaScreen(
             ExtendedFloatingActionButton(
                 onClick = onNuevo,
                 icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                text = { Text(info.nuevo) }
+                text = { Text("${info.nuevo} ${info.singular}") }
             )
         }
     ) { innerPadding ->
         // Todo va en una sola LazyColumn para que el encabezado también se desplace.
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 88.dp)
         ) {
-            item { EncabezadoImagen(info.imagen, info.titulo, info.descripcion, alto = 140.dp) }
-            item { CampoTexto(valor = uiState.busqueda, onCambio = onBusqueda, etiqueta = "Buscar") }
+            item { EncabezadoImagen(info.imagen, info.titulo, info.descripcion, alto = 112.dp) }
+            item {
+                OutlinedTextField(
+                    value = uiState.busqueda,
+                    onValueChange = onBusqueda,
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    label = { Text("Buscar en ${info.titulo.lowercase()}") },
+                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                    shape = RoundedCornerShape(18.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+                    )
+                )
+            }
 
             when {
                 uiState.cargando && uiState.lista.isEmpty() -> item { Cargando() }
@@ -82,7 +100,7 @@ fun ListaScreen(
                     )
                 }
                 else -> items(uiState.lista, key = { it.id }) { item ->
-                    TarjetaResumen(item, info.icono) { onItemClick(item.id) }
+                    TarjetaResumen(item, info.icono, info.imagen) { onItemClick(item.id) }
                 }
             }
         }

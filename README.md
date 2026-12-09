@@ -1,5 +1,22 @@
 # Anna IA Aula
 
+## Evaluación con un celular por USB
+
+Inicia [el servidor y la base de demostración](https://github.com/ZharickCastro/annaia-project/tree/feature/acceso-aula-movil) en tu PC. Conecta el teléfono con depuración USB, autoriza el PC y abre en Android Studio la carpeta que contiene `settings.gradle.kts`. En PowerShell, desde la raíz de la aplicación:
+
+```powershell
+.\gradlew.bat installDebug "-PurlAula=http://127.0.0.1:3000/"
+```
+
+Abre **Anna IA Aula** en el teléfono. Para usar también el botón Run de Android Studio con USB, configura la propiedad `urlAula=http://127.0.0.1:3000/` en las propiedades de Gradle de tu usuario. El servidor enlaza el puerto del teléfono al PC con ADB. Si hay varios dispositivos, cierra los demás o selecciona uno con la variable `ANDROID_SERIAL` para el script del servidor y la instalación.
+
+| Entrada | Datos de la base de demostración |
+|---|---|
+| Docente | Usuario `docente.demo` · contraseña `AnnaAula2026` |
+| Estudiante | Selecciona **Ana Aula**, del grupo **Sexto A** |
+
+El manual ilustrado está en [Manual de usuario](Manual-Anna-IA-Aula.pdf). Para demostrar el recorrido completo, abre el detalle de **Escuela del Sol**, revisa sus grupos y estudiantes, asigna una tarea al estudiante y consulta a Anna. Luego compara el historial del estudiante con el panel del docente.
+
 App Android (Kotlin + Jetpack Compose) para gestionar el aula de los centros etnoeducativos de La Guajira.
 Es parte del proyecto **Ecosistema Anna IA** y usa el mismo servidor local de la escuela
 ([annaia-project](https://github.com/ZharickCastro/annaia-project)), sin internet.

@@ -136,7 +136,7 @@ fun DetalleScreen(
                     }
                     if (seccion.items.isEmpty()) Text("Sin registros", color = MaterialTheme.colorScheme.outline)
                     seccion.items.forEach { item ->
-                        TarjetaResumen(item, otroModulo.icono) { onRelacionadoClick(seccion.modulo, item.id) }
+                        TarjetaResumen(item, otroModulo.icono, otroModulo.imagen) { onRelacionadoClick(seccion.modulo, item.id) }
                     }
                 }
             }
