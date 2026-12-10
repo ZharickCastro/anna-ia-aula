@@ -18,12 +18,14 @@ class AutorizacionInterceptor @Inject constructor(
     override fun intercept(chain: Interceptor.Chain): Response {
         val token = sesionLocal.token
         val peticion = chain.request().newBuilder().apply {
-            if (token != null) header("Authorization", "Bearer $token")
+            if (token != null && chain.request().header("Authorization") == null) header("Authorization", "Bearer $token")
         }.build()
 
         val respuesta = chain.proceed(peticion)
         val esIngreso = peticion.url.encodedPath.let { it.endsWith("/auth/login") || it.endsWith("/auth/estudiante") }
-        if (respuesta.code == 401 && token != null && !esIngreso) sesionLocal.marcarVencida()
+        if (respuesta.code == 401 && token != null && !esIngreso && peticion.header("Authorization") == "Bearer $token") {
+            sesionLocal.marcarVencida(token)
+        }
         return respuesta
     }
 }

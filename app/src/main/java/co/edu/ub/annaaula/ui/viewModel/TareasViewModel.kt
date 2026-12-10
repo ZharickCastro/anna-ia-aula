@@ -2,17 +2,17 @@ package co.edu.ub.annaaula.ui.viewModel
 
 import co.edu.ub.annaaula.domain.model.Tarea
 import co.edu.ub.annaaula.domain.model.TareaInput
-import co.edu.ub.annaaula.domain.usecase.docentes.ListarDocentesUseCase
-import co.edu.ub.annaaula.domain.usecase.estudiantes.ListarEstudiantesUseCase
-import co.edu.ub.annaaula.domain.usecase.materias.ListarMateriasUseCase
-import co.edu.ub.annaaula.domain.usecase.tareas.ActualizarTareaUseCase
-import co.edu.ub.annaaula.domain.usecase.tareas.CrearTareaUseCase
-import co.edu.ub.annaaula.domain.usecase.tareas.EliminarTareaUseCase
-import co.edu.ub.annaaula.domain.usecase.tareas.ListarTareasUseCase
-import co.edu.ub.annaaula.domain.usecase.tareas.ObtenerTareaUseCase
-import co.edu.ub.annaaula.state.CampoForm
-import co.edu.ub.annaaula.state.Opcion
-import co.edu.ub.annaaula.state.TipoCampo
+import co.edu.ub.annaaula.domain.usercase.ListarDocentesUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarEstudiantesUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarMateriasUseCase
+import co.edu.ub.annaaula.domain.usercase.ActualizarTareaUseCase
+import co.edu.ub.annaaula.domain.usercase.CrearTareaUseCase
+import co.edu.ub.annaaula.domain.usercase.EliminarTareaUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarTareasUseCase
+import co.edu.ub.annaaula.domain.usercase.ObtenerTareaUseCase
+import co.edu.ub.annaaula.ui.state.CampoForm
+import co.edu.ub.annaaula.ui.state.Opcion
+import co.edu.ub.annaaula.ui.state.TipoCampo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 

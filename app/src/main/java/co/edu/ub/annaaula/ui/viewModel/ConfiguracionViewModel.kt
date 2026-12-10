@@ -3,8 +3,8 @@ package co.edu.ub.annaaula.ui.viewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.edu.ub.annaaula.data.remote.mensajeUsuario
-import co.edu.ub.annaaula.domain.usecase.servidor.ConsultarEstadoServidorUseCase
-import co.edu.ub.annaaula.state.ConfiguracionUiState
+import co.edu.ub.annaaula.domain.usercase.ConsultarEstadoServidorUseCase
+import co.edu.ub.annaaula.ui.state.ConfiguracionUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow

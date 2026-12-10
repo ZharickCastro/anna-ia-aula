@@ -41,7 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.R
-import co.edu.ub.annaaula.state.Resumen
+import co.edu.ub.annaaula.ui.state.Resumen
 import co.edu.ub.annaaula.ui.theme.VerdeClaro
 
 // Componentes con imágenes (lo visto en la clase de la galería de fotos):

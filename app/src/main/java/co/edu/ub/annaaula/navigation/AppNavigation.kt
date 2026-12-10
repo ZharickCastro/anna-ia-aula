@@ -153,6 +153,14 @@ fun AppNavigation() {
                 )
             }
 
+            composable("mis_tareas") {
+                val modelo: co.edu.ub.annaaula.ui.viewModel.MisTareasViewModel = hiltViewModel()
+                val estado by modelo.estado.collectAsStateWithLifecycle()
+                val id = sesion.personaId ?: return@composable
+                LaunchedEffect(id) { modelo.cargar(id) }
+                co.edu.ub.annaaula.ui.screens.MisTareasScreen(estado, { modelo.cargar(id) }, { navController.popBackStack() })
+            }
+
             composable("panel_docente") {
                 val viewModel: PanelDocenteViewModel = hiltViewModel()
                 val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -231,6 +239,7 @@ private fun irA(navController: NavHostController, destino: DestinoMenu, onSalir:
     when (destino) {
         DestinoMenu.CHAT -> navController.navigate(rutaChat(""))
         DestinoMenu.BIBLIOTECA -> navController.navigate("biblioteca")
+        DestinoMenu.MIS_TAREAS -> navController.navigate("mis_tareas")
         DestinoMenu.MIS_CONSULTAS -> navController.navigate("mis_consultas")
         DestinoMenu.PANEL_DOCENTE -> navController.navigate("panel_docente")
         DestinoMenu.CUENTAS -> navController.navigate("cuentas")

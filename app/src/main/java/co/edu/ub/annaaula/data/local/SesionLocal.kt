@@ -25,20 +25,25 @@ class SesionLocal @Inject constructor(@ApplicationContext context: Context) {
     private val _vencida = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val vencida = _vencida.asSharedFlow()
 
+    @Synchronized
     fun guardar(nuevo: String) {
         token = nuevo
         preferencias.edit().putString(CLAVE_TOKEN, nuevo).apply()
     }
 
-    fun borrar() {
+    @Synchronized
+    fun retirarToken(): String? {
+        val anterior = token
         token = null
         preferencias.edit().remove(CLAVE_TOKEN).apply()
+        return anterior
     }
 
     /** El servidor rechazó el token: se borra y la app vuelve a la pantalla de ingreso. */
-    fun marcarVencida() {
-        if (token == null) return
-        borrar()
+    @Synchronized
+    fun marcarVencida(tokenRechazado: String) {
+        if (token != tokenRechazado) return
+        retirarToken()
         _vencida.tryEmit(Unit)
     }
 

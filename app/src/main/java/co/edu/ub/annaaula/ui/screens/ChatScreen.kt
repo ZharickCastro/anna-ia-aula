@@ -41,7 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.R
-import co.edu.ub.annaaula.state.ChatUiState
+import co.edu.ub.annaaula.ui.state.ChatUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.BurbujaAnna
 import co.edu.ub.annaaula.ui.components.Cargando

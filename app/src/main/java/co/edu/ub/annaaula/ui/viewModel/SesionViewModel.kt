@@ -3,15 +3,15 @@ package co.edu.ub.annaaula.ui.viewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.edu.ub.annaaula.data.remote.mensajeUsuario
-import co.edu.ub.annaaula.domain.usecase.auth.CerrarSesionUseCase
-import co.edu.ub.annaaula.domain.usecase.auth.IngresarEstudianteUseCase
-import co.edu.ub.annaaula.domain.usecase.auth.IniciarSesionUseCase
-import co.edu.ub.annaaula.domain.usecase.auth.ListarEstudiantesIngresoUseCase
-import co.edu.ub.annaaula.domain.usecase.auth.ObservarSesionVencidaUseCase
-import co.edu.ub.annaaula.domain.usecase.auth.RestaurarSesionUseCase
-import co.edu.ub.annaaula.state.Opcion
-import co.edu.ub.annaaula.state.Rol
-import co.edu.ub.annaaula.state.SesionUiState
+import co.edu.ub.annaaula.domain.usercase.CerrarSesionUseCase
+import co.edu.ub.annaaula.domain.usercase.IngresarEstudianteUseCase
+import co.edu.ub.annaaula.domain.usercase.IniciarSesionUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarEstudiantesIngresoUseCase
+import co.edu.ub.annaaula.domain.usercase.ObservarSesionVencidaUseCase
+import co.edu.ub.annaaula.domain.usercase.RestaurarSesionUseCase
+import co.edu.ub.annaaula.ui.state.Opcion
+import co.edu.ub.annaaula.ui.state.Rol
+import co.edu.ub.annaaula.ui.state.SesionUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -67,8 +67,8 @@ class SesionViewModel @Inject constructor(
     // 4) Lo que la persona elige o escribe en el ingreso.
     fun elegirRol(rol: Rol) = _uiState.update { it.copy(rol = rol, error = null) }
     fun elegirEstudiante(id: Int) = _uiState.update { it.copy(estudianteElegido = id, error = null) }
-    fun escribirUsuario(texto: String) = _uiState.update { it.copy(usuario = texto.take(30), error = null) }
-    fun escribirClave(texto: String) = _uiState.update { it.copy(clave = texto.take(100), error = null) }
+    fun escribirUsuario(texto: String) = _uiState.update { it.copy(usuario = texto.take(40), error = null) }
+    fun escribirClave(texto: String) = _uiState.update { it.copy(clave = texto.take(128), error = null) }
 
     // 5) Entrar: el estudiante con su nombre; el docente con usuario y contraseña.
     fun entrar() {
@@ -101,7 +101,7 @@ class SesionViewModel @Inject constructor(
     // 6) Salir: cierra la sesión en el servidor y en el celular.
     fun salir() {
         viewModelScope.launch { runCatching { cerrarSesion() } }
-        _uiState.update { SesionUiState(restaurando = false, escalaTexto = it.escalaTexto, rol = it.rol, usuario = it.usuario) }
+        _uiState.update { SesionUiState(restaurando = false, escalaTexto = it.escalaTexto, rol = it.rol) }
     }
 
     // 7) Tamaño de letra de toda la app (Configuración).

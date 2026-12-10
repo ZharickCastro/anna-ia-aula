@@ -4,11 +4,6 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!--
-        networkSecurityConfig: permite HTTP sin cifrar solo hacia el backend local
-        (http://10.0.2.2:3000). Ver res/xml/network_security_config.xml.
-        En una versión real se usaría HTTPS.
-    -->
     <application
         android:name=".AnnaAulaApplication"
         android:networkSecurityConfig="@xml/network_security_config"

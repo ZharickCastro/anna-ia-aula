@@ -1,5 +1,6 @@
 package co.edu.ub.annaaula.ui.screens
 
+import co.edu.ub.annaaula.ui.viewModel.CLAVE_MINIMA
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -31,7 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.domain.model.Cuenta
 import co.edu.ub.annaaula.domain.model.RolUsuario
-import co.edu.ub.annaaula.state.CuentasUiState
+import co.edu.ub.annaaula.ui.state.CuentasUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.CampoClave
 import co.edu.ub.annaaula.ui.components.Cargando
@@ -160,7 +161,7 @@ private fun DialogoNuevaCuenta(uiState: CuentasUiState, onCancelar: () -> Unit, 
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                 )
-                CampoClave(valor = clave, onCambio = { clave = it }, etiqueta = "Contraseña (mínimo 6)")
+                CampoClave(valor = clave, onCambio = { clave = it }, etiqueta = "Contraseña (mínimo $CLAVE_MINIMA)")
                 uiState.errorDialogo?.let { MensajeError(it) }
             }
         },
@@ -182,7 +183,7 @@ private fun DialogoRestablecer(cuenta: Cuenta, uiState: CuentasUiState, onCancel
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("También se desbloquea la cuenta y se cierran sus sesiones abiertas.")
-                CampoClave(valor = clave, onCambio = { clave = it }, etiqueta = "Nueva contraseña (mínimo 6)")
+                CampoClave(valor = clave, onCambio = { clave = it }, etiqueta = "Nueva contraseña (mínimo $CLAVE_MINIMA)")
                 uiState.errorDialogo?.let { MensajeError(it) }
             }
         },

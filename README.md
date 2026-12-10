@@ -1,5 +1,23 @@
 # Anna IA Aula
 
+## Evaluación con un celular por USB
+
+Inicia [el servidor y la base de demostración](https://github.com/ZharickCastro/annaia-project/tree/feature/acceso-aula-movil) en tu PC. Conecta el teléfono con depuración USB, autoriza el PC y abre en Android Studio la carpeta que contiene `settings.gradle.kts`. En PowerShell, desde la raíz de la aplicación:
+
+```powershell
+.\gradlew.bat installDebug "-PurlAula=http://127.0.0.1:3000/"
+```
+
+Abre **Anna IA Aula** en el teléfono. Para usar también el botón Run de Android Studio con USB, configura la propiedad `urlAula=http://127.0.0.1:3000/` en las propiedades de Gradle de tu usuario. El servidor enlaza el puerto del teléfono al PC con ADB. Si hay varios dispositivos, cierra los demás o selecciona uno con la variable `ANDROID_SERIAL` para el script del servidor y la instalación.
+
+| Entrada | Datos de la base de demostración |
+|---|---|
+| Administrador de prueba (pestaña Docente) | Usuario `admin` · contraseña `admin` |
+| Docente | Usuario `docente.demo` · contraseña `AnnaAula2026` |
+| Estudiante | Selecciona **Ana Aula**, del grupo **Sexto A** |
+
+El manual ilustrado está en [Manual de usuario](Manual-Anna-IA-Aula.pdf). Para demostrar el recorrido completo, abre el detalle de **Escuela del Sol**, revisa sus grupos y estudiantes, asigna una tarea al estudiante y consulta a Anna. Luego compara el historial del estudiante con el panel del docente.
+
 App Android (Kotlin + Jetpack Compose) para gestionar el aula de los centros etnoeducativos de La Guajira.
 Es parte del proyecto **Ecosistema Anna IA** y usa el mismo servidor local de la escuela
 ([annaia-project](https://github.com/ZharickCastro/annaia-project)), sin internet.
@@ -31,6 +49,7 @@ co/edu/ub/annaaula/
 ├── MainActivity.kt             Única Activity: aplica el tema y abre AppNavigation
 │
 ├── data/                       CAPA DE DATOS: habla con el servidor de Anna IA
+│   ├── local/                  Sesión guardada en el dispositivo
 │   ├── remote/                 APIs de Retrofit (EscuelaApi, DocenteApi...) y Errores.kt
 │   │   ├── request/            JSON que la app ENVÍA (POST / PUT): EscuelaRequest...
 │   │   └── response/           JSON que el servidor DEVUELVE: EscuelaResponse...
@@ -42,15 +61,11 @@ co/edu/ub/annaaula/
 ├── domain/                     CAPA DE DOMINIO: reglas de la app, sin Android ni Retrofit
 │   ├── model/                  Escuela, EscuelaInput, Docente... (los datos que usa la app)
 │   ├── repository/             Interfaces: QUÉ operaciones hay (EscuelaRepository...)
-│   └── usecase/<modulo>/       Un caso de uso por operación: Listar, Obtener, Crear, Actualizar, Eliminar
+│   └── usercase/               Un caso de uso por operación: Listar, Obtener, Crear, Actualizar, Eliminar
 │
 ├── di/                         HILT (inyección de dependencias)
 │   ├── NetworkModule.kt        Retrofit + OkHttp + una API por módulo (BASE_URL del servidor)
 │   └── RepositoryModule.kt     Interfaz del repositorio -> su implementación
-│
-├── state/                      ESTADO de las pantallas
-│   ├── CrudUiState.kt          Todo lo que una pantalla necesita para dibujarse
-│   └── ModelosPantalla.kt      CampoForm, Resumen, SeccionRelacionada...
 │
 ├── navigation/                 NAVEGACIÓN
 │   ├── AppNavigation.kt        Mapa de pantallas (inicio + 7 módulos)
@@ -60,6 +75,7 @@ co/edu/ub/annaaula/
 └── ui/                         CAPA DE PRESENTACIÓN (Jetpack Compose)
     ├── components/             Piezas reutilizables: barra superior, tarjetas, campos, selectores
     ├── screens/                InicioScreen, ListaScreen, DetalleScreen, FormularioScreen
+    ├── state/                  Estados de pantalla, campos y registros relacionados
     ├── theme/                  Colores de Anna IA (naranja y verde), tipografía
     └── viewModel/              CrudViewModel (lógica común) + un ViewModel por módulo
 ```
@@ -101,6 +117,7 @@ Ver la sección *Seguridad: ingreso por roles*. Desde el menú ☰ del inicio se
 | Cuentas de docentes (administrador) | `GET/POST /api/v1/auth/usuarios`, `PUT /auth/usuarios/{id}/clave`, `DELETE` | `CuentasViewModel` |
 | Cambiar contraseña (docente y administrador) | `PUT /api/v1/auth/clave` | `CambiarClaveViewModel` |
 | Chat con Anna | `POST /api/v1/consultas`: cada pregunta queda guardada con la respuesta y sus fuentes | `ChatViewModel` |
+| Mis tareas (estudiante) | `GET /api/v1/tareas` con la sesión del estudiante | `MisTareasViewModel` |
 | Mis consultas (estudiante) | `GET /api/v1/consultas?estudianteId=` | `MisConsultasViewModel` |
 | Biblioteca | `GET /api/v1/materias?q=`: las materias registradas en el módulo Materias | `BibliotecaViewModel` |
 | Panel docente | `grupos?docenteId=` -> `estudiantes?grupoId=` -> `consultas?estudianteId=` | `PanelDocenteViewModel` |
@@ -118,12 +135,12 @@ servidor del aula.
 
 | Rol | Cómo entra | Qué puede hacer |
 |---|---|---|
-| Estudiante | Elige su nombre (sin contraseña, son niños) | Chat, Biblioteca y **sus** consultas. El servidor fuerza su `estudianteId`: no puede ver ni borrar las de otros |
+| Estudiante | Elige su nombre (sin contraseña, son niños) | Chat, Biblioteca, sus tareas y sus consultas. El servidor fuerza su `estudianteId`: no puede ver ni borrar las de otros |
 | Docente | Usuario y contraseña | Todos los módulos, Panel docente, cambiar su contraseña |
 | Administrador (rector) | Usuario y contraseña | Lo del docente + crear cuentas de docentes, restablecer contraseñas y eliminarlas |
 
-Cómo se protege (en el servidor, `modulos/auth.js`):
-- **Contraseñas cifradas**: `scrypt` con una **sal** aleatoria por usuario; se comparan con `timingSafeEqual`.
+Cómo se protege (en el servidor, `acceso.js`):
+- **Contraseñas protegidas mediante derivación de clave**: `scrypt` con una **sal** aleatoria por usuario; se comparan con `timingSafeEqual`.
   Nunca se guardan ni viajan de vuelta tal cual.
 - **Sesión con token**: al entrar el servidor entrega un token aleatorio que vence a las 8 horas.
   La app lo guarda en `SharedPreferences` (`data/local/SesionLocal.kt`), nunca la contraseña.
@@ -137,7 +154,7 @@ En la app:
   responde 401 avisa por `SesionLocal.vencida` y `SesionViewModel` devuelve a la pantalla de ingreso.
 - Al abrir la app se restaura la sesión guardada con `GET /auth/sesion` (`RestaurarSesionUseCase`).
 - El menú y el inicio se arman según el rol (`MenuAnna`, `InicioScreen`): el estudiante no ve "Gestión del aula".
-- Capas: `AuthApi` -> `AuthRepositoryImpl` -> casos de uso en `domain/usecase/auth` y `domain/usecase/cuentas` -> ViewModels.
+- Capas: `AuthApi` -> `AuthRepositoryImpl` -> casos de uso en `domain/usercase` -> ViewModels.
 
 La primera cuenta de administrador se crea en el PC del servidor: `node cuentas.js crear-admin <usuario> <contraseña>`
 (también `restablecer` y `listar`).
@@ -151,7 +168,7 @@ Las ilustraciones son las mismas de la aplicación web de Anna IA (Anna, la ranc
 |---|---|---|
 | Imagen e ícono de cada módulo | `navigation/Modulos.kt` (`InfoModulo.imagen`, `InfoModulo.icono`) | `R.drawable...`, íconos de Material |
 | Imagen de cada registro (materias por su nombre real, consultas con la cara de Anna) | `ui/viewModel/Resumenes.kt` -> `Resumen.imagen` | |
-| Imagen del registro abierto | `state/CrudUiState.imagenDetalle` (la llena `CrudViewModel`) | |
+| Imagen del registro abierto | `ui/state/CrudUiState.imagenDetalle` (la llena `CrudViewModel`) | |
 | Menú en cuadrícula de 2 columnas | `ui/screens/InicioScreen.kt` | `LazyVerticalGrid`, `GridItemSpan` |
 | Encabezado con imagen y degradado | `ui/components/Imagenes.kt` -> `EncabezadoImagen` | `Image`, `painterResource`, `ContentScale.Crop`, `Brush` |
 | Avatares redondos en las listas | `ui/components/Imagenes.kt` -> `AvatarRegistro` | `clip(CircleShape)`, `border` |
@@ -164,11 +181,10 @@ ilustración para esa materia, se muestra su inicial).
 
 ## Cómo correrla
 
-1. Encender el servidor de Anna IA en el PC (`node server.js`, puerto 3000). La primera vez, crear la cuenta del
-   administrador con `node cuentas.js crear-admin <usuario> <contraseña>`.
-2. Abrir este proyecto en Android Studio y correrlo en el emulador: la app usa `http://10.0.2.2:3000/`.
-3. En un celular físico: cambiar `BASE_URL` en `di/NetworkModule.kt` por la IP del PC y agregarla
-   en `res/xml/network_security_config.xml`.
+1. En el proyecto del servidor, ejecuta una vez `node cuentas.js crear-admin <usuario> <contraseña>` desde el directorio que contiene `server.js`. El administrador registra la escuela, el docente, el grupo y los estudiantes. Puede crear cuentas para docentes en el menú.
+2. Para Wi-Fi, ejecuta `.\Iniciar-Gestion.ps1 -Wifi -Direccion <IPv4-del-PC>`. El script prepara el certificado público del aula en el proyecto Android. Compila después con `.\gradlew.bat assembleDebug "-PurlAula=https://<IPv4-del-PC>:3443/"`. Conecta el teléfono al mismo Wi-Fi.
+3. Para el emulador, inicia `.\Iniciar-Gestion.ps1` en el servidor y usa la compilación predeterminada. Para USB, inicia `.\Iniciar-Gestion.ps1 -Usb` y compila con `-PurlAula=http://127.0.0.1:3000/`. El dispositivo debe autorizar la depuración.
+4. En la cuenta del estudiante, el menú «Mis tareas» muestra estado, entrega y nota. En la cuenta del administrador, el panel reúne los grupos registrados.
 
 ## Ramas
 

@@ -2,15 +2,15 @@ package co.edu.ub.annaaula.ui.viewModel
 
 import co.edu.ub.annaaula.domain.model.Materia
 import co.edu.ub.annaaula.domain.model.MateriaInput
-import co.edu.ub.annaaula.domain.usecase.materias.ActualizarMateriaUseCase
-import co.edu.ub.annaaula.domain.usecase.materias.CrearMateriaUseCase
-import co.edu.ub.annaaula.domain.usecase.materias.EliminarMateriaUseCase
-import co.edu.ub.annaaula.domain.usecase.materias.ListarMateriasUseCase
-import co.edu.ub.annaaula.domain.usecase.materias.ObtenerMateriaUseCase
-import co.edu.ub.annaaula.domain.usecase.tareas.ListarTareasUseCase
-import co.edu.ub.annaaula.state.CampoForm
-import co.edu.ub.annaaula.state.SeccionRelacionada
-import co.edu.ub.annaaula.state.TipoCampo
+import co.edu.ub.annaaula.domain.usercase.ActualizarMateriaUseCase
+import co.edu.ub.annaaula.domain.usercase.CrearMateriaUseCase
+import co.edu.ub.annaaula.domain.usercase.EliminarMateriaUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarMateriasUseCase
+import co.edu.ub.annaaula.domain.usercase.ObtenerMateriaUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarTareasUseCase
+import co.edu.ub.annaaula.ui.state.CampoForm
+import co.edu.ub.annaaula.ui.state.SeccionRelacionada
+import co.edu.ub.annaaula.ui.state.TipoCampo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 

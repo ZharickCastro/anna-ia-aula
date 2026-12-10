@@ -36,7 +36,7 @@ object NetworkModule {
      * - Celular físico: la IP del PC en la red Wi-Fi del aula, ej. "http://192.168.1.10:3000/"
      *   (agrégala también en res/xml/network_security_config.xml).
      */
-    const val BASE_URL = "http://10.0.2.2:3000/"
+    val BASE_URL: String = co.edu.ub.annaaula.BuildConfig.URL_AULA
 
     @Provides
     @Singleton

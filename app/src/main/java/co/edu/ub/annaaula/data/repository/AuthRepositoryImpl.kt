@@ -48,11 +48,8 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     override suspend fun cerrarSesion() {
-        try {
-            api.logout()
-        } finally {
-            sesionLocal.borrar()   // aunque no haya conexión, en el celular se cierra igual
-        }
+        val anterior = sesionLocal.retirarToken() ?: return
+        api.logout("Bearer $anterior")
     }
 
     override suspend fun cambiarClave(actual: String, nueva: String) {

@@ -3,8 +3,8 @@ package co.edu.ub.annaaula.ui.viewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.edu.ub.annaaula.data.remote.mensajeUsuario
-import co.edu.ub.annaaula.domain.usecase.auth.CambiarClaveUseCase
-import co.edu.ub.annaaula.state.CambiarClaveUiState
+import co.edu.ub.annaaula.domain.usercase.CambiarClaveUseCase
+import co.edu.ub.annaaula.ui.state.CambiarClaveUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow

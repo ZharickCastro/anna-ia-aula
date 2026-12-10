@@ -33,8 +33,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.R
-import co.edu.ub.annaaula.state.Rol
-import co.edu.ub.annaaula.state.SesionUiState
+import co.edu.ub.annaaula.ui.state.Rol
+import co.edu.ub.annaaula.ui.state.SesionUiState
 import co.edu.ub.annaaula.ui.components.CampoClave
 import co.edu.ub.annaaula.ui.components.Cargando
 import co.edu.ub.annaaula.ui.components.MensajeError

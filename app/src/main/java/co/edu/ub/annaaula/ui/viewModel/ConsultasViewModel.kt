@@ -2,15 +2,15 @@ package co.edu.ub.annaaula.ui.viewModel
 
 import co.edu.ub.annaaula.domain.model.Consulta
 import co.edu.ub.annaaula.domain.model.ConsultaInput
-import co.edu.ub.annaaula.domain.usecase.consultas.ActualizarConsultaUseCase
-import co.edu.ub.annaaula.domain.usecase.consultas.CrearConsultaUseCase
-import co.edu.ub.annaaula.domain.usecase.consultas.EliminarConsultaUseCase
-import co.edu.ub.annaaula.domain.usecase.consultas.ListarConsultasUseCase
-import co.edu.ub.annaaula.domain.usecase.consultas.ObtenerConsultaUseCase
-import co.edu.ub.annaaula.domain.usecase.estudiantes.ListarEstudiantesUseCase
-import co.edu.ub.annaaula.state.CampoForm
-import co.edu.ub.annaaula.state.Opcion
-import co.edu.ub.annaaula.state.TipoCampo
+import co.edu.ub.annaaula.domain.usercase.ActualizarConsultaUseCase
+import co.edu.ub.annaaula.domain.usercase.CrearConsultaUseCase
+import co.edu.ub.annaaula.domain.usercase.EliminarConsultaUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarConsultasUseCase
+import co.edu.ub.annaaula.domain.usercase.ObtenerConsultaUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarEstudiantesUseCase
+import co.edu.ub.annaaula.ui.state.CampoForm
+import co.edu.ub.annaaula.ui.state.Opcion
+import co.edu.ub.annaaula.ui.state.TipoCampo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
