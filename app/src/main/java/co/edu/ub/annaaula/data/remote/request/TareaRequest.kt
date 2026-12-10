@@ -2,7 +2,6 @@ package co.edu.ub.annaaula.data.remote.request
 
 import com.google.gson.annotations.SerializedName
 
-/** Cuerpo (JSON) que la app envía en POST y PUT /api/v1/tareas. */
 data class TareaRequest(
     @SerializedName("titulo") val titulo: String,
     @SerializedName("descripcion") val descripcion: String?,

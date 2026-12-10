@@ -11,9 +11,7 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.QueryMap
 
-/** CRUD de materias: un endpoint del servidor por cada operación. */
 interface MateriaApi {
-    // Filtros: q
     @GET("api/v1/materias")
     suspend fun listar(@QueryMap filtros: Map<String, String>): List<MateriaResponse>
 

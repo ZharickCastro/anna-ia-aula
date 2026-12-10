@@ -49,7 +49,6 @@ import co.edu.ub.annaaula.ui.components.MensajeError
 import co.edu.ub.annaaula.ui.components.Selector
 import co.edu.ub.annaaula.ui.theme.Naranja
 
-/** Preguntas para empezar (las mismas del inicio). */
 val preguntasSugeridas = listOf(
     "¿Qué es la energía solar?",
     "Explícame el ciclo del agua",
@@ -59,10 +58,6 @@ val preguntasSugeridas = listOf(
     "¿Cómo funciona un panel solar?"
 )
 
-/**
- * Chat con Anna IA. Cada pregunta crea una consulta real en el servidor y la respuesta de Anna
- * aparece como burbuja, con las fuentes de la biblioteca que usó.
- */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ChatScreen(
@@ -75,7 +70,6 @@ fun ChatScreen(
     onBack: () -> Unit
 ) {
     val lista = rememberLazyListState()
-    // Cada vez que llega una respuesta, baja hasta el final de la conversación.
     LaunchedEffect(uiState.conversacion.size, uiState.enviando) {
         val total = lista.layoutInfo.totalItemsCount
         if (total > 0) lista.animateScrollToItem(total - 1)
@@ -96,7 +90,6 @@ fun ChatScreen(
             )
         },
         bottomBar = {
-            // Caja para escribir la pregunta y botón de enviar.
             Surface(shadowElevation = 8.dp) {
                 Row(
                     modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp),
@@ -124,7 +117,6 @@ fun ChatScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // El docente pregunta a nombre de un estudiante (la consulta necesita estudianteId).
             if (esDocente) item {
                 Selector(
                     etiqueta = "Preguntar a nombre de",
@@ -161,7 +153,6 @@ fun ChatScreen(
                 }
             }
 
-            // La conversación: pregunta (derecha, naranja) y respuesta de Anna (burbuja verde).
             items(uiState.conversacion, key = { it.id }) { consulta ->
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     BurbujaPregunta(consulta.pregunta)
@@ -189,7 +180,6 @@ fun ChatScreen(
     }
 }
 
-/** Lo que preguntó la persona, alineado a la derecha. */
 @Composable
 private fun BurbujaPregunta(texto: String) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {

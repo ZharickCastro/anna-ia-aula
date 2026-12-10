@@ -11,9 +11,7 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.QueryMap
 
-/** CRUD de tareas: un endpoint del servidor por cada operación. */
 interface TareaApi {
-    // Filtros: estudianteId, materiaId, docenteId, q
     @GET("api/v1/tareas")
     suspend fun listar(@QueryMap filtros: Map<String, String>): List<TareaResponse>
 

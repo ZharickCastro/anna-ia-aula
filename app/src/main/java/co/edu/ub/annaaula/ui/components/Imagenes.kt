@@ -44,13 +44,7 @@ import co.edu.ub.annaaula.R
 import co.edu.ub.annaaula.ui.state.Resumen
 import co.edu.ub.annaaula.ui.theme.VerdeClaro
 
-// Componentes con imágenes (lo visto en la clase de la galería de fotos):
-// Image + painterResource, ContentScale.Crop, clip(CircleShape), Brush y ModalBottomSheet.
 
-/**
- * Encabezado con una ilustración de fondo y el título encima.
- * Un degradado (Brush) oscurece la parte de abajo para que el texto blanco se lea bien.
- */
 @Composable
 fun EncabezadoImagen(
     @DrawableRes imagen: Int,
@@ -67,7 +61,7 @@ fun EncabezadoImagen(
         Image(
             painter = painterResource(id = imagen),
             contentDescription = null,
-            contentScale = ContentScale.Crop,       // llena el espacio recortando los bordes
+            contentScale = ContentScale.Crop,
             modifier = Modifier.matchParentSize()
         )
         Box(
@@ -86,11 +80,6 @@ fun EncabezadoImagen(
     }
 }
 
-/**
- * Círculo a la izquierda de cada tarjeta de la lista:
- * - si el registro tiene imagen (una materia, una consulta a Anna), se ve la imagen recortada en círculo;
- * - si no, se ve la inicial del registro con el color del módulo.
- */
 @Composable
 fun AvatarRegistro(item: Resumen, icono: ImageVector?, tamano: Dp = 52.dp) {
     val color = MaterialTheme.colorScheme.primary
@@ -122,7 +111,6 @@ fun AvatarRegistro(item: Resumen, icono: ImageVector?, tamano: Dp = 52.dp) {
     }
 }
 
-/** Respuesta de Anna como burbuja de chat, con su cara al lado (detalle de una consulta). */
 @Composable
 fun BurbujaAnna(texto: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
@@ -147,10 +135,6 @@ fun BurbujaAnna(texto: String) {
     }
 }
 
-/**
- * Hoja que sube desde abajo (ModalBottomSheet) para confirmar que se quiere eliminar un registro.
- * Reemplaza al diálogo de antes, igual que las hojas de "Compartir" e "Información" de la galería.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HojaEliminar(

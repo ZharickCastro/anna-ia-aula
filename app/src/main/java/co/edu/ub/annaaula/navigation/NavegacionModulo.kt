@@ -18,17 +18,16 @@ import co.edu.ub.annaaula.ui.screens.FormularioScreen
 import co.edu.ub.annaaula.ui.screens.ListaScreen
 import co.edu.ub.annaaula.ui.viewModel.CrudViewModel
 
-/** Datos de un módulo para el menú y la navegación. */
 data class InfoModulo(
-    val ruta: String,          // "estudiantes" (igual que en la API: /api/v1/estudiantes)
-    val titulo: String,        // "Estudiantes"
-    val singular: String,      // "estudiante"
+    val ruta: String,
+    val titulo: String,
+    val singular: String,
     val descripcion: String,
-    @DrawableRes val imagen: Int,  // ilustración de res/drawable-nodpi (encabezado y tarjeta del menú)
-    val icono: ImageVector,        // ícono de Material para la tarjeta y los avatares de la lista
+    @DrawableRes val imagen: Int,
+    val icono: ImageVector,
     val femenino: Boolean = false
 ) {
-    val nuevo get() = if (femenino) "Nueva" else "Nuevo"   // texto del botón: "Nueva escuela"
+    val nuevo get() = if (femenino) "Nueva" else "Nuevo"
 }
 
 object Rutas {
@@ -37,10 +36,6 @@ object Rutas {
     fun formulario(modulo: String, id: Int? = null) = "$modulo/formulario?id=${id ?: -1}"
 }
 
-/**
- * Las 3 pantallas de un módulo (lista, detalle y formulario) en un grafo anidado:
- * comparten el mismo ViewModel del módulo, como en CampusApp.
- */
 inline fun <reified VM : CrudViewModel<*>> NavGraphBuilder.moduloCrud(
     navController: NavController,
     info: InfoModulo
@@ -105,7 +100,6 @@ inline fun <reified VM : CrudViewModel<*>> NavGraphBuilder.moduloCrud(
                 onCambio = viewModel::cambiarValor,
                 onGuardar = {
                     viewModel.guardar { guardadoId ->
-                        // Se quita el formulario para que "atrás" no vuelva a él.
                         navController.popBackStack()
                         if (id == null) navController.navigate(Rutas.detalle(info.ruta, guardadoId))
                         else viewModel.cargarDetalle(guardadoId)

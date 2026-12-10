@@ -1,12 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Permite HTTP sin cifrar SOLO hacia el backend local del prototipo.
-    - 10.0.2.2  = el PC visto desde el emulador de Android
-    - localhost = por si se usa "adb reverse"
-    Si usas un celular físico, agrega aquí la IP de tu PC, por ejemplo:
-        <domain includeSubdomains="false">192.168.1.10</domain>
-    En una versión real se usaría HTTPS y este archivo no permitiría texto plano.
--->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false"><trust-anchors><certificates src="@raw/aula"/><certificates src="system"/></trust-anchors></base-config>
     <domain-config cleartextTrafficPermitted="true">

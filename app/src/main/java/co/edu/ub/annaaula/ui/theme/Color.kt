@@ -2,7 +2,6 @@ package co.edu.ub.annaaula.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Colores de Anna IA (los mismos de la aplicación web): naranja del sol guajiro y verde.
 val Naranja = Color(0xFFE8790F)
 val NaranjaClaro = Color(0xFFFDE7D3)
 val NaranjaOscuro = Color(0xFFFFB77C)
@@ -11,7 +10,6 @@ val VerdeClaro = Color(0xFFE3F2E4)
 val Arena = Color(0xFFFDF8F3)
 val Tinta = Color(0xFF2B2622)
 
-// Diseño del aula (de Ronaldo): bordes de arena, turquesa y un color por materia.
 val BordeArena = Color(0xFFE6CDB3)
 val Turquesa = Color(0xFF087D77)
 val TextoNaranja = Color(0xFF873A08)

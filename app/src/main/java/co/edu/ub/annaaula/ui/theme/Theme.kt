@@ -27,7 +27,6 @@ private val DarkColorScheme = darkColorScheme(
     secondary = Color(0xFF81C784)
 )
 
-// Sin colores dinámicos del celular: la app siempre se ve con la identidad de Anna IA.
 @Composable
 fun MyApplicationTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

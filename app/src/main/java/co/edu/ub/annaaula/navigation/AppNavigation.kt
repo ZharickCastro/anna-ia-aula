@@ -43,21 +43,12 @@ import co.edu.ub.annaaula.ui.viewModel.PanelDocenteViewModel
 import co.edu.ub.annaaula.ui.viewModel.SesionViewModel
 import co.edu.ub.annaaula.ui.viewModel.TareasViewModel
 
-/**
- * Mapa de pantallas de la app.
- *   ingreso -> inicio -> chat, biblioteca, mis consultas, panel docente, cuentas, cambiar contraseña,
- *                        configuración, ayuda
- *                     -> los 7 módulos (lista, detalle y formulario, ver NavegacionModulo.kt)
- * La sesión (SesionViewModel) se pide AQUÍ, fuera del NavHost: así es una sola para toda la app.
- */
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
     val sesionViewModel: SesionViewModel = hiltViewModel()
     val sesion by sesionViewModel.uiState.collectAsStateWithLifecycle()
 
-    // La pantalla sigue a la sesión: al entrar (o al abrir la app con una sesión guardada) va al
-    // inicio; al salir o cuando la sesión vence, vuelve al ingreso y se borra el historial de pantallas.
     LaunchedEffect(sesion.iniciada, sesion.restaurando) {
         if (sesion.restaurando) return@LaunchedEffect
         val actual = navController.currentDestination?.route
@@ -68,7 +59,6 @@ fun AppNavigation() {
         }
     }
 
-    // Tamaño de letra elegido en Configuración: se aplica a TODAS las pantallas.
     val densidad = LocalDensity.current
     CompositionLocalProvider(LocalDensity provides Density(densidad.density, densidad.fontScale * sesion.escalaTexto)) {
 
@@ -111,7 +101,6 @@ fun AppNavigation() {
                 val viewModel: ChatViewModel = hiltViewModel()
                 val uiState by viewModel.uiState.collectAsStateWithLifecycle()
                 val preguntaInicial = entry.arguments?.getString("pregunta").orEmpty()
-                // El estudiante pregunta a su nombre; el docente elige el estudiante (null).
                 LaunchedEffect(Unit) {
                     viewModel.iniciar(if (sesion.esDocente) null else sesion.personaId, preguntaInicial)
                 }
@@ -219,7 +208,6 @@ fun AppNavigation() {
                 AyudaScreen(onBack = { navController.popBackStack() })
             }
 
-            // Cada módulo: lista -> detalle -> formulario (crear / editar), con su propio ViewModel.
             moduloCrud<EscuelasViewModel>(navController, Modulos.escuelas)
             moduloCrud<DocentesViewModel>(navController, Modulos.docentes)
             moduloCrud<GruposViewModel>(navController, Modulos.grupos)
@@ -231,10 +219,8 @@ fun AppNavigation() {
     }
 }
 
-/** Ruta del chat con una pregunta ya escrita (Uri.encode porque lleva espacios y tildes). */
 private fun rutaChat(pregunta: String) = "chat?pregunta=${Uri.encode(pregunta)}"
 
-/** A dónde lleva cada opción del menú. Salir cierra la sesión en el servidor y en el celular. */
 private fun irA(navController: NavHostController, destino: DestinoMenu, onSalir: () -> Unit) {
     when (destino) {
         DestinoMenu.CHAT -> navController.navigate(rutaChat(""))
@@ -246,6 +232,6 @@ private fun irA(navController: NavHostController, destino: DestinoMenu, onSalir:
         DestinoMenu.CAMBIAR_CLAVE -> navController.navigate("cambiar_clave")
         DestinoMenu.CONFIGURACION -> navController.navigate("configuracion")
         DestinoMenu.AYUDA -> navController.navigate("ayuda")
-        DestinoMenu.SALIR -> onSalir()   // AppNavigation vuelve al ingreso al ver la sesión cerrada
+        DestinoMenu.SALIR -> onSalir()
     }
 }

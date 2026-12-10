@@ -41,18 +41,12 @@ import co.edu.ub.annaaula.ui.components.MensajeError
 import co.edu.ub.annaaula.ui.components.Selector
 import co.edu.ub.annaaula.ui.components.TarjetaAula
 
-/** Qué diálogo está abierto: crear una cuenta, restablecer la contraseña de una o eliminarla. */
 private sealed interface Dialogo {
     data object Nueva : Dialogo
     data class Restablecer(val cuenta: Cuenta) : Dialogo
     data class Eliminar(val cuenta: Cuenta) : Dialogo
 }
 
-/**
- * Cuentas de los docentes (solo administrador). Aquí se hace el "registro" y la "recuperación de
- * contraseña" del módulo de autenticación, pensados para una escuela sin internet: no hay correo,
- * el administrador entrega la contraseña en persona.
- */
 @Composable
 fun CuentasScreen(
     uiState: CuentasUiState,
@@ -105,7 +99,6 @@ fun CuentasScreen(
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(onClick = { dialogo = Dialogo.Restablecer(cuenta) }) { Text("Restablecer contraseña") }
-                            // La cuenta del administrador no se puede borrar desde aquí (el servidor tampoco lo deja).
                             if (cuenta.rol != RolUsuario.ADMIN) {
                                 OutlinedButton(
                                     onClick = { dialogo = Dialogo.Eliminar(cuenta) },

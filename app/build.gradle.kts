@@ -14,7 +14,6 @@ android {
     defaultConfig {
         applicationId = "co.edu.ub.annaaula"
         minSdk = 24
-        // 36: así Android 17 no exige el permiso nuevo de "red local" para hablar con el backend del PC
         targetSdk = 36
         val urlAula = providers.gradleProperty("urlAula").orElse("http://10.0.2.2:3000/").get()
         require(urlAula.matches(Regex("https?://[A-Za-z0-9.:-]+/")))
@@ -69,7 +68,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    // collectAsStateWithLifecycle()
     implementation(libs.androidx.lifecycle.runtime.compose)
 
 }

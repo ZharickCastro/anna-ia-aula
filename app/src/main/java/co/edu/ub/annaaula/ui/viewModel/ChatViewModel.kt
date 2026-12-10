@@ -15,11 +15,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * Chat con Anna IA. Cada pregunta se envía con CrearConsultaUseCase (POST /api/v1/consultas):
- * el servidor le pregunta a Anna, guarda la respuesta y sus fuentes, y devuelve la consulta.
- * Por eso todo lo que se pregunta aquí aparece después en "Mis consultas" y en el módulo Consultas.
- */
 @HiltViewModel
 class ChatViewModel @Inject constructor(
     private val crearConsulta: CrearConsultaUseCase,
@@ -31,11 +26,6 @@ class ChatViewModel @Inject constructor(
 
     private var iniciado = false
 
-    /**
-     * 1) Se llama una vez al abrir la pantalla.
-     * - Estudiante: la consulta queda a su nombre.
-     * - Docente (estudianteId = null): elige a nombre de qué estudiante pregunta.
-     */
     fun iniciar(estudianteId: Int?, preguntaInicial: String) {
         if (iniciado) return
         iniciado = true
@@ -52,12 +42,10 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    // 2) Lo que escribe o elige la persona.
     fun escribir(texto: String) = _uiState.update { it.copy(pregunta = texto, error = null) }
 
     fun elegirEstudiante(id: Int) = _uiState.update { it.copy(estudianteId = id, error = null) }
 
-    // 3) Enviar: crea la consulta real y la agrega a la conversación con la respuesta de Anna.
     fun enviar() {
         val estado = uiState.value
         val pregunta = estado.pregunta.trim()
@@ -78,6 +66,5 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    // 4) "Nueva consulta": limpia la pantalla (lo ya preguntado sigue guardado en el servidor).
     fun nuevaConversacion() = _uiState.update { it.copy(conversacion = emptyList(), pregunta = "", error = null) }
 }

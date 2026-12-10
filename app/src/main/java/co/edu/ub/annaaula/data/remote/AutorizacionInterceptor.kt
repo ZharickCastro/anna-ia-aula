@@ -5,12 +5,6 @@ import javax.inject.Inject
 import okhttp3.Interceptor
 import okhttp3.Response
 
-/**
- * Se ejecuta en CADA petición de Retrofit:
- *  1) le agrega "Authorization: Bearer <token>" si hay sesión;
- *  2) si el servidor responde 401 (la sesión venció o la cerraron), borra la sesión guardada.
- * Así ninguna API tiene que preocuparse por el token.
- */
 class AutorizacionInterceptor @Inject constructor(
     private val sesionLocal: SesionLocal
 ) : Interceptor {

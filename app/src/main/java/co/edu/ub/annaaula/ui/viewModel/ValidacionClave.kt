@@ -1,9 +1,5 @@
 package co.edu.ub.annaaula.ui.viewModel
 
-/*
- * Las mismas reglas que valida el servidor (acceso.js). Se revisan también en la app para
- * avisar antes de enviar; pero quien decide es el servidor.
- */
 const val CLAVE_MINIMA = 8
 private val USUARIO_VALIDO = Regex("^[a-z0-9._-]{3,30}$")
 

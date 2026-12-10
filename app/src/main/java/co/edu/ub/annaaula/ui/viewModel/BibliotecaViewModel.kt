@@ -14,10 +14,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * Biblioteca: las materias que la escuela registró en el módulo Materias (GET /api/v1/materias).
- * Si el docente crea una materia nueva, aparece aquí sin cambiar el código.
- */
 @HiltViewModel
 class BibliotecaViewModel @Inject constructor(
     private val listarMaterias: ListarMateriasUseCase
@@ -50,7 +46,7 @@ class BibliotecaViewModel @Inject constructor(
         _uiState.update { it.copy(busqueda = texto) }
         busquedaJob?.cancel()
         busquedaJob = viewModelScope.launch {
-            delay(350) // espera a que la persona deje de escribir
+            delay(350)
             cargar()
         }
     }

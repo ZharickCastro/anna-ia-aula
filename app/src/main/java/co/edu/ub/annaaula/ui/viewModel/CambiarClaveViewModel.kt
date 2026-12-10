@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** El docente cambia su propia contraseña: tiene que escribir la actual. */
 @HiltViewModel
 class CambiarClaveViewModel @Inject constructor(
     private val cambiarClave: CambiarClaveUseCase
@@ -37,7 +36,7 @@ class CambiarClaveViewModel @Inject constructor(
             _uiState.update { it.copy(guardando = true) }
             try {
                 cambiarClave(e.actual, e.nueva)
-                _uiState.update { CambiarClaveUiState(listo = true) }   // se borran las contraseñas de la memoria
+                _uiState.update { CambiarClaveUiState(listo = true) }
             } catch (ex: Exception) {
                 _uiState.update { it.copy(guardando = false, error = ex.mensajeUsuario()) }
             }

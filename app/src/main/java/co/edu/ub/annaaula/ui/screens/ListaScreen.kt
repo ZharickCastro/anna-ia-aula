@@ -30,10 +30,6 @@ import co.edu.ub.annaaula.ui.components.EncabezadoImagen
 import co.edu.ub.annaaula.ui.components.MensajeError
 import co.edu.ub.annaaula.ui.components.TarjetaResumen
 
-/**
- * Lista de un módulo: encabezado con la ilustración del módulo, búsqueda, registros reales
- * del servidor (cada uno con su avatar) y botón para crear.
- */
 @Composable
 fun ListaScreen(
     info: InfoModulo,
@@ -65,7 +61,6 @@ fun ListaScreen(
             )
         }
     ) { innerPadding ->
-        // Todo va en una sola LazyColumn para que el encabezado también se desplace.
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
             verticalArrangement = Arrangement.spacedBy(14.dp),

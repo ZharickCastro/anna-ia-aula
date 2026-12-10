@@ -16,10 +16,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * Lógica común de los 7 módulos. Cada módulo la extiende con SUS casos de uso
- * (Listar, Obtener, Crear, Actualizar y Eliminar), que llaman a la API real del servidor.
- */
 abstract class CrudViewModel<T> : ViewModel() {
 
     private val _uiState = MutableStateFlow(CrudUiState())
@@ -39,20 +35,16 @@ abstract class CrudViewModel<T> : ViewModel() {
     protected abstract fun filas(item: T): List<Pair<String, String>>
     protected abstract fun valoresDe(item: T): Map<String, String>
 
-    /** Opciones de los selectores de llave foránea, leídas de los otros módulos. */
     protected open suspend fun opcionesFormulario(): Map<String, List<Opcion>> = emptyMap()
 
-    /** Registros de otros módulos que apuntan a este (se muestran en el detalle). */
     protected open suspend fun relacionados(id: Int): List<SeccionRelacionada> = emptyList()
 
     protected open fun valoresIniciales(): Map<String, String> = emptyMap()
 
-    /** Texto que se muestra mientras se guarda (consultas: Anna está pensando). */
     open val textoGuardando: String = "Guardando..."
 
     private var busquedaJob: Job? = null
 
-    // ---------- Lista (GET /api/v1/<modulo>) ----------
 
     fun cargarLista() {
         busquedaJob?.cancel()
@@ -71,12 +63,11 @@ abstract class CrudViewModel<T> : ViewModel() {
         _uiState.update { it.copy(busqueda = texto) }
         busquedaJob?.cancel()
         busquedaJob = viewModelScope.launch {
-            delay(350) // espera a que la persona deje de escribir
+            delay(350)
             cargarLista()
         }
     }
 
-    // ---------- Detalle (GET /api/v1/<modulo>/{id}) ----------
 
     fun cargarDetalle(id: Int) {
         viewModelScope.launch {
@@ -96,7 +87,6 @@ abstract class CrudViewModel<T> : ViewModel() {
         }
     }
 
-    // ---------- Borrar (DELETE /api/v1/<modulo>/{id}) ----------
 
     fun eliminar(id: Int, onEliminado: () -> Unit) {
         if (uiState.value.eliminando) return
@@ -108,15 +98,12 @@ abstract class CrudViewModel<T> : ViewModel() {
                 cargarLista()
                 onEliminado()
             } catch (e: Exception) {
-                // Ej.: "No se puede eliminar: tiene 2 docentes asociados"
                 _uiState.update { it.copy(eliminando = false, errorDetalle = e.mensajeUsuario()) }
             }
         }
     }
 
-    // ---------- Formulario (POST y PUT) ----------
 
-    /** id = null para crear; con id carga el registro para editarlo. */
     fun prepararFormulario(id: Int?) {
         viewModelScope.launch {
             _uiState.update {
@@ -139,7 +126,6 @@ abstract class CrudViewModel<T> : ViewModel() {
         _uiState.update { it.copy(valores = it.valores + (clave to valor), errorFormulario = null) }
     }
 
-    /** Revisión rápida antes de enviar; el servidor vuelve a validar todo. */
     private fun validar(): String? {
         val valores = uiState.value.valores
         for (campo in campos) {

@@ -12,9 +12,7 @@ import co.edu.ub.annaaula.domain.model.Materia
 import co.edu.ub.annaaula.domain.model.Tarea
 import co.edu.ub.annaaula.ui.state.Resumen
 
-// Cómo se muestra cada registro en las listas (título, subtítulo y etiqueta de color).
 
-// Las consultas llevan la cara de Anna, porque es ella quien responde.
 fun Consulta.resumen() = Resumen(
     id = id,
     titulo = pregunta,
@@ -59,10 +57,6 @@ fun Materia.resumen() = Resumen(
     imagen = imagenDeMateria(nombre)
 )
 
-/**
- * Ilustración según el nombre REAL de la materia guardado en el servidor.
- * Si la materia no tiene ilustración, la lista muestra su inicial en un círculo.
- */
 @DrawableRes
 fun imagenDeMateria(nombre: String): Int? {
     val n = nombre.lowercase()

@@ -2,7 +2,6 @@ package co.edu.ub.annaaula.data.remote.response
 
 import com.google.gson.annotations.SerializedName
 
-/** Respuesta del servidor: la forma EXACTA del JSON que devuelve /api/v1/grupos. */
 data class GrupoResponse(
     @SerializedName("id") val id: Int? = null,
     @SerializedName("nombre") val nombre: String? = null,

@@ -22,7 +22,6 @@ import co.edu.ub.annaaula.ui.components.Etiqueta
 import co.edu.ub.annaaula.ui.components.MensajeError
 import co.edu.ub.annaaula.ui.components.TarjetaAula
 
-/** El docente cambia su contraseña. Se pide la actual para que nadie la cambie con el celular prestado. */
 @Composable
 fun CambiarClaveScreen(
     uiState: CambiarClaveUiState,

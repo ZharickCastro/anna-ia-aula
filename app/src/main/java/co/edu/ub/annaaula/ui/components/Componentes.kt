@@ -55,12 +55,6 @@ import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.ui.state.Resumen
 import co.edu.ub.annaaula.ui.theme.Naranja
 
-/**
- * Barra superior (header) de todas las pantallas: degradado naranja de Anna IA, esquinas de
- * abajo redondeadas, botón de volver (o una imagen en círculo, como el avatar de Anna en el
- * inicio), título, subtítulo opcional y acciones a la derecha.
- * statusBarsPadding() deja el color por debajo de la barra de estado del celular.
- */
 @Composable
 fun BarraSuperior(
     titulo: String,
@@ -117,7 +111,6 @@ fun BarraSuperior(
     }
 }
 
-/** Etiqueta de color con texto (no solo color, para que sea accesible). */
 @Composable
 fun Etiqueta(texto: String, color: Color = MaterialTheme.colorScheme.secondary) {
     Text(
@@ -131,7 +124,6 @@ fun Etiqueta(texto: String, color: Color = MaterialTheme.colorScheme.secondary) 
     )
 }
 
-/** Botón para elegir una opción: relleno si está seleccionado, de texto si no. */
 @Composable
 fun BotonOpcion(texto: String, seleccionado: Boolean, onClick: () -> Unit) {
     if (seleccionado) {
@@ -141,10 +133,6 @@ fun BotonOpcion(texto: String, seleccionado: Boolean, onClick: () -> Unit) {
     }
 }
 
-/**
- * Tarjeta de un registro en las listas: avatar (imagen o inicial), título, subtítulo y etiqueta.
- * icono = ícono del módulo, se usa si el registro no tiene ni imagen ni título.
- */
 @Composable
 fun TarjetaResumen(item: Resumen, icono: ImageVector? = null, @DrawableRes imagenModulo: Int? = null, onClick: () -> Unit) {
     Card(
@@ -191,7 +179,6 @@ fun TarjetaResumen(item: Resumen, icono: ImageVector? = null, @DrawableRes image
     }
 }
 
-/** Colores de los estados (tareas y consultas); el resto en verde. */
 @Composable
 fun colorEtiqueta(texto: String): Color = when (texto) {
     "Pendiente", "Sin respuesta" -> MaterialTheme.colorScheme.primary
@@ -252,13 +239,12 @@ fun CampoTexto(
     )
 }
 
-/** Selector desplegable (opciones fijas o registros de otro módulo). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Selector(
     etiqueta: String,
     textoSeleccionado: String,
-    opciones: List<Pair<String, String>>, // valor -> texto visible
+    opciones: List<Pair<String, String>>,
     onElegir: (String) -> Unit,
     vacio: String = "No hay opciones"
 ) {

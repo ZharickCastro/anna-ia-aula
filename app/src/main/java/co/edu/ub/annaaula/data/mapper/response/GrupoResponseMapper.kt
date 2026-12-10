@@ -3,7 +3,6 @@ package co.edu.ub.annaaula.data.mapper.response
 import co.edu.ub.annaaula.data.remote.response.GrupoResponse
 import co.edu.ub.annaaula.domain.model.Grupo
 
-/** Convierte la respuesta del servidor (GrupoResponse) en el modelo de la app (Grupo). */
 fun GrupoResponse.toDomain() = Grupo(
     id = id ?: 0,
     nombre = nombre.orEmpty(),

@@ -27,9 +27,6 @@ import co.edu.ub.annaaula.ui.components.TarjetaAula
 import co.edu.ub.annaaula.di.NetworkModule
 import kotlin.math.roundToInt
 
-/**
- * Configuración: estado real del servidor (GET /health) y tamaño de la letra de toda la app.
- */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ConfiguracionScreen(
@@ -77,7 +74,6 @@ fun ConfiguracionScreen(
     }
 }
 
-/** Etiqueta verde si el servicio responde, roja si está apagado. */
 @Composable
 private fun EstadoServicio(nombre: String, encendido: Boolean) {
     Etiqueta(

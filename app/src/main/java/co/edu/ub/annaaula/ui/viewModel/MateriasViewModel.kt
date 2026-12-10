@@ -14,11 +14,6 @@ import co.edu.ub.annaaula.ui.state.TipoCampo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
-/**
- * ViewModel del módulo Materias: CRUD completo contra /api/v1/materias.
- * Hereda de CrudViewModel (la lógica común de cargar, buscar, guardar y eliminar)
- * y aquí solo se dice lo propio de este módulo.
- */
 @HiltViewModel
 class MateriasViewModel @Inject constructor(
     private val listarMaterias: ListarMateriasUseCase,
@@ -29,13 +24,11 @@ class MateriasViewModel @Inject constructor(
     private val listarTareas: ListarTareasUseCase
 ) : CrudViewModel<Materia>() {
 
-    // 1) Campos del formulario de crear / editar (qué se pide y de qué tipo).
     override val campos = listOf(
         CampoForm("nombre", "Nombre", TipoCampo.TEXTO, requerido = true),
         CampoForm("descripcion", "Descripción", TipoCampo.TEXTO_LARGO)
     )
 
-    // 2) Las 5 operaciones CRUD: cada una llama a su caso de uso (y este a la API).
     override suspend fun listar(busqueda: String) =
         listarMaterias(if (busqueda.isBlank()) emptyMap() else mapOf("q" to busqueda))
 
@@ -47,13 +40,11 @@ class MateriasViewModel @Inject constructor(
 
     override suspend fun eliminarRegistro(id: Int) = eliminarMateria(id)
 
-    // 3) Pasa lo escrito en el formulario (texto) al modelo que se envía al servidor.
     private fun aInput(valores: Map<String, String>) = MateriaInput(
         nombre = valores.texto("nombre"),
         descripcion = valores.textoONulo("descripcion")
     )
 
-    // 4) Cómo se muestra un registro: en la lista, en el título y en las filas del detalle.
     override fun idDe(item: Materia) = item.id
     override fun resumen(item: Materia) = item.resumen()
     override fun tituloDe(item: Materia) = item.nombre
@@ -65,13 +56,11 @@ class MateriasViewModel @Inject constructor(
         "Actualizado" to item.actualizadoEn.soloFecha()
     )
 
-    // 5) Al editar: llena el formulario con los datos que ya tiene el registro.
     override fun valoresDe(item: Materia) = mapOf(
         "nombre" to item.nombre,
         "descripcion" to item.descripcion.orEmpty()
     )
 
-    // Lo que depende de este registro (por eso el servidor no deja borrarlo mientras exista).
     override suspend fun relacionados(id: Int) = listOf(
         SeccionRelacionada("Tareas", "tareas", listarTareas(mapOf("materiaId" to id.toString())).map { it.resumen() })
     )

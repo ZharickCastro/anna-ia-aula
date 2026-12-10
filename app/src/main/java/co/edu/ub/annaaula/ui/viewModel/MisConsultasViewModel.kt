@@ -12,10 +12,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * Historial de preguntas del estudiante que entró: GET /api/v1/consultas?estudianteId=<id>.
- * Es el mismo módulo Consultas, filtrado por la llave foránea estudianteId.
- */
 @HiltViewModel
 class MisConsultasViewModel @Inject constructor(
     private val listarConsultas: ListarConsultasUseCase

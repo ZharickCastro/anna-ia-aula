@@ -40,10 +40,6 @@ import co.edu.ub.annaaula.ui.theme.Turquesa
 import co.edu.ub.annaaula.ui.theme.Verde
 import co.edu.ub.annaaula.ui.viewModel.imagenDeMateria
 
-/**
- * Biblioteca (diseño de Ronaldo) con las materias REALES del módulo Materias.
- * Al tocar una materia se abre el chat con "Quiero aprender sobre <materia>".
- */
 @Composable
 fun BibliotecaScreen(
     uiState: BibliotecaUiState,
@@ -100,7 +96,6 @@ fun BibliotecaScreen(
     }
 }
 
-/** Color de cada materia según su nombre real (los colores del diseño de Ronaldo). */
 private fun colorDeMateria(nombre: String): Color {
     val n = nombre.lowercase()
     return when {

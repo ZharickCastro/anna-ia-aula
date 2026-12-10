@@ -11,9 +11,7 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.QueryMap
 
-/** CRUD de estudiantes: un endpoint del servidor por cada operación. */
 interface EstudianteApi {
-    // Filtros: grupoId, q
     @GET("api/v1/estudiantes")
     suspend fun listar(@QueryMap filtros: Map<String, String>): List<EstudianteResponse>
 

@@ -1,6 +1,5 @@
 package co.edu.ub.annaaula.domain.model
 
-/** Registro del módulo escuelas, tal como lo guarda el servidor (tabla escuelas). */
 data class Escuela(
     val id: Int,
     val nombre: String,
@@ -10,7 +9,6 @@ data class Escuela(
     val actualizadoEn: String
 )
 
-/** Lo que se envía al crear o editar (POST y PUT). */
 data class EscuelaInput(
     val nombre: String,
     val municipio: String,

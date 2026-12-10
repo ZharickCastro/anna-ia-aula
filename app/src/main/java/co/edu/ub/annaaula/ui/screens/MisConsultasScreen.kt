@@ -23,7 +23,6 @@ import co.edu.ub.annaaula.ui.components.MensajeError
 import co.edu.ub.annaaula.ui.components.TarjetaAula
 import co.edu.ub.annaaula.ui.components.TarjetaResumen
 
-/** Historial de preguntas del estudiante; al tocar una se abre su detalle en el módulo Consultas. */
 @Composable
 fun MisConsultasScreen(
     uiState: MisConsultasUiState,

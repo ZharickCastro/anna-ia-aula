@@ -45,11 +45,6 @@ import co.edu.ub.annaaula.ui.components.HojaEliminar
 import co.edu.ub.annaaula.ui.components.MensajeError
 import co.edu.ub.annaaula.ui.components.TarjetaResumen
 
-/**
- * Detalle de un registro: encabezado con la ilustración del módulo, sus datos en una tarjeta,
- * los registros relacionados de otros módulos y los botones Editar / Eliminar.
- * Eliminar abre una hoja inferior (ModalBottomSheet) para confirmar.
- */
 @Composable
 fun DetalleScreen(
     info: InfoModulo,
@@ -60,9 +55,7 @@ fun DetalleScreen(
     onRelacionadoClick: (modulo: String, id: Int) -> Unit,
     onBack: () -> Unit
 ) {
-    // remember + mutableStateOf: estado local de la pantalla (¿se ve la hoja de eliminar?)
     var confirmar by remember { mutableStateOf(false) }
-    // La imagen propia del registro (ej. la de Matemáticas) o, si no tiene, la del módulo.
     val imagen = uiState.imagenDetalle ?: info.imagen
 
     Scaffold(
@@ -84,7 +77,6 @@ fun DetalleScreen(
             } else {
                 EncabezadoImagen(imagen, uiState.tituloDetalle, info.titulo)
 
-                // Datos del registro. La respuesta de Anna se muestra como burbuja de chat.
                 Card(
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -98,7 +90,6 @@ fun DetalleScreen(
                     }
                 }
 
-                // El error del borrado (p. ej. "tiene 2 docentes asociados") se muestra aquí.
                 uiState.errorDetalle?.let { MensajeError(it) }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -119,7 +110,6 @@ fun DetalleScreen(
                     }
                 }
 
-                // Relaciones: registros de otros módulos que apuntan a este.
                 uiState.relacionados.forEach { seccion ->
                     val otroModulo = Modulos.porRuta(seccion.modulo)
                     Row(

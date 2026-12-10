@@ -24,11 +24,6 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-/**
- * Le dice a Hilt qué clase entregar cuando alguien pide un repositorio.
- * Ej.: un caso de uso pide EscuelaRepository (la interfaz del dominio) y Hilt le entrega
- * EscuelaRepositoryImpl (la clase de data que llama a la API).
- */
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {

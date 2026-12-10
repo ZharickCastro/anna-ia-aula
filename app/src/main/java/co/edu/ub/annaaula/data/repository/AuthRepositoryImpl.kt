@@ -18,10 +18,6 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import retrofit2.HttpException
 
-/**
- * Implementación real: llama a /api/v1/auth y guarda el token en el celular (SesionLocal).
- * La contraseña solo viaja al servidor al ingresar; la app no la guarda.
- */
 class AuthRepositoryImpl @Inject constructor(
     private val api: AuthApi,
     private val sesionLocal: SesionLocal
@@ -43,7 +39,7 @@ class AuthRepositoryImpl @Inject constructor(
         return try {
             api.sesion().toDomain()
         } catch (e: HttpException) {
-            if (e.code() == 401) null else throw e   // 401: venció (el interceptor ya la borró)
+            if (e.code() == 401) null else throw e
         }
     }
 
@@ -53,7 +49,6 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     override suspend fun cambiarClave(actual: String, nueva: String) {
-        // El servidor cierra las sesiones viejas y devuelve una nueva.
         guardar(api.cambiarClave(CambiarClaveRequest(actual, nueva)))
     }
 

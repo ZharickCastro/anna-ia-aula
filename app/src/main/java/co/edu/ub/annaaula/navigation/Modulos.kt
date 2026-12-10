@@ -10,12 +10,6 @@ import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Badge
 import co.edu.ub.annaaula.R
 
-/**
- * Los 7 módulos de la app (mismo orden y rutas que la API del servidor).
- * Cada uno tiene su ilustración (R.drawable...) y su ícono de Material, como en la galería
- * de fotos vista en clase: las imágenes viven en res/drawable-nodpi y se muestran con
- * Image(painterResource(...)).
- */
 object Modulos {
     val escuelas = InfoModulo(
         ruta = "escuelas", titulo = "Escuelas", singular = "escuela",
@@ -55,6 +49,5 @@ object Modulos {
 
     val todos = listOf(escuelas, docentes, grupos, estudiantes, materias, tareas, consultas)
 
-    /** Busca un módulo por su ruta ("docentes" -> Modulos.docentes). */
     fun porRuta(ruta: String) = todos.first { it.ruta == ruta }
 }

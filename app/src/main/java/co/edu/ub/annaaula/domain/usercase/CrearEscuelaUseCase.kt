@@ -4,7 +4,6 @@ import co.edu.ub.annaaula.domain.model.EscuelaInput
 import co.edu.ub.annaaula.domain.repository.EscuelaRepository
 import javax.inject.Inject
 
-/** POST /api/v1/escuelas */
 class CrearEscuelaUseCase @Inject constructor(private val repository: EscuelaRepository) {
     suspend operator fun invoke(escuela: EscuelaInput) = repository.crear(escuela)
 }

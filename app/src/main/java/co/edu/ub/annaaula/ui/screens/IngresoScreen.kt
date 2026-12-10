@@ -44,12 +44,6 @@ import co.edu.ub.annaaula.ui.theme.Arena
 import co.edu.ub.annaaula.ui.theme.NaranjaClaro
 import co.edu.ub.annaaula.ui.theme.TextoNaranja
 
-/**
- * Ingreso (diseño de Ronaldo):
- * - Estudiante: elige su nombre de la lista del servidor. Sin contraseña, porque solo puede
- *   preguntarle a Anna y ver lo suyo (el servidor no le deja hacer nada más).
- * - Docente o administrador: usuario y contraseña, verificados en el servidor.
- */
 @Composable
 fun IngresoScreen(
     uiState: SesionUiState,
@@ -61,7 +55,6 @@ fun IngresoScreen(
     onEntrar: () -> Unit
 ) {
     Box(Modifier.fillMaxSize().background(Arena), contentAlignment = Alignment.Center) {
-        // Fondo con la ilustración de inicio, muy suave para que el texto se lea bien.
         Image(
             painter = painterResource(id = R.drawable.inicio_fondo),
             contentDescription = null,
@@ -118,7 +111,6 @@ fun IngresoScreen(
                 }
 
                 when (uiState.rol) {
-                    // Lista pública: solo id, nombre y grupo (GET /api/v1/auth/estudiantes).
                     Rol.ESTUDIANTE -> when {
                         uiState.cargando -> Cargando("Buscando en el servidor...")
                         uiState.estudiantes.isEmpty() && uiState.error != null -> MensajeError(uiState.error, onReintentar)
@@ -130,7 +122,6 @@ fun IngresoScreen(
                             vacio = "No hay estudiantes registrados"
                         )
                     }
-                    // Usuario y contraseña (POST /api/v1/auth/login).
                     Rol.DOCENTE -> {
                         OutlinedTextField(
                             value = uiState.usuario,
@@ -144,7 +135,6 @@ fun IngresoScreen(
                     }
                 }
 
-                // Errores del servidor: "Usuario o contraseña incorrectos", "Demasiados intentos"...
                 if (uiState.error != null && !(uiState.rol == Rol.ESTUDIANTE && uiState.estudiantes.isEmpty())) {
                     MensajeError(uiState.error)
                 }
@@ -156,7 +146,6 @@ fun IngresoScreen(
                 ) { Text(if (uiState.ingresando) "Entrando..." else "Entrar") }
             }
 
-            // Sin internet no hay correo de recuperación: la contraseña la restablece el administrador.
             Text(
                 text = if (uiState.rol == Rol.ESTUDIANTE) "¿No apareces? Pídele a tu docente que te registre."
                 else "¿Olvidaste tu contraseña? Pídele al administrador de la escuela que la restablezca.",

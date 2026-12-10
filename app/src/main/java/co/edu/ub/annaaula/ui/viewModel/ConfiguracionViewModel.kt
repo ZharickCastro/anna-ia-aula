@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** Configuración: pregunta al servidor si está encendido, y si la biblioteca y Anna responden. */
 @HiltViewModel
 class ConfiguracionViewModel @Inject constructor(
     private val consultarEstado: ConsultarEstadoServidorUseCase

@@ -19,11 +19,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * Sesión de la app. Vive mientras la app está abierta: AppNavigation lo pide fuera del NavHost,
- * así todas las pantallas saben quién entró y con qué rol.
- * La seguridad de verdad está en el servidor: aquí solo se pide entrar y se guarda el resultado.
- */
 @HiltViewModel
 class SesionViewModel @Inject constructor(
     private val listarEstudiantes: ListarEstudiantesIngresoUseCase,
@@ -38,12 +33,10 @@ class SesionViewModel @Inject constructor(
     val uiState = _uiState.asStateFlow()
 
     init {
-        // 1) Al abrir la app: si quedó una sesión guardada y no ha vencido, se entra directo.
         viewModelScope.launch {
             val sesion = runCatching { restaurarSesion() }.getOrNull()
             _uiState.update { it.copy(sesion = sesion, restaurando = false) }
         }
-        // 2) Si el servidor rechaza la sesión (venció a las 8 horas), se vuelve al ingreso.
         viewModelScope.launch {
             observarSesionVencida().collect {
                 _uiState.update { it.copy(sesion = null, clave = "", error = "Tu sesión terminó. Vuelve a ingresar.") }
@@ -51,7 +44,6 @@ class SesionViewModel @Inject constructor(
         }
     }
 
-    // 3) Lista pública de estudiantes (solo id, nombre y grupo).
     fun cargarEstudiantes() = viewModelScope.launch {
         _uiState.update { it.copy(cargando = true) }
         try {
@@ -64,13 +56,11 @@ class SesionViewModel @Inject constructor(
         }
     }
 
-    // 4) Lo que la persona elige o escribe en el ingreso.
     fun elegirRol(rol: Rol) = _uiState.update { it.copy(rol = rol, error = null) }
     fun elegirEstudiante(id: Int) = _uiState.update { it.copy(estudianteElegido = id, error = null) }
     fun escribirUsuario(texto: String) = _uiState.update { it.copy(usuario = texto.take(40), error = null) }
     fun escribirClave(texto: String) = _uiState.update { it.copy(clave = texto.take(128), error = null) }
 
-    // 5) Entrar: el estudiante con su nombre; el docente con usuario y contraseña.
     fun entrar() {
         val estado = uiState.value
         if (estado.ingresando) return
@@ -90,7 +80,6 @@ class SesionViewModel @Inject constructor(
                     Rol.ESTUDIANTE -> ingresarEstudiante(estado.estudianteElegido!!)
                     Rol.DOCENTE -> iniciarSesion(estado.usuario, estado.clave)
                 }
-                // La contraseña se borra de la memoria apenas se usa.
                 _uiState.update { it.copy(sesion = sesion, ingresando = false, clave = "") }
             } catch (e: Exception) {
                 _uiState.update { it.copy(ingresando = false, clave = "", error = e.mensajeUsuario()) }
@@ -98,12 +87,10 @@ class SesionViewModel @Inject constructor(
         }
     }
 
-    // 6) Salir: cierra la sesión en el servidor y en el celular.
     fun salir() {
         viewModelScope.launch { runCatching { cerrarSesion() } }
         _uiState.update { SesionUiState(restaurando = false, escalaTexto = it.escalaTexto, rol = it.rol) }
     }
 
-    // 7) Tamaño de letra de toda la app (Configuración).
     fun cambiarEscala(escala: Float) = _uiState.update { it.copy(escalaTexto = escala) }
 }

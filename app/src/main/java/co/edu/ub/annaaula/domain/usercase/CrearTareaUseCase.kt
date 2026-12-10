@@ -4,7 +4,6 @@ import co.edu.ub.annaaula.domain.model.TareaInput
 import co.edu.ub.annaaula.domain.repository.TareaRepository
 import javax.inject.Inject
 
-/** POST /api/v1/tareas */
 class CrearTareaUseCase @Inject constructor(private val repository: TareaRepository) {
     suspend operator fun invoke(tarea: TareaInput) = repository.crear(tarea)
 }

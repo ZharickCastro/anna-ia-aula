@@ -1,6 +1,5 @@
 package co.edu.ub.annaaula.domain.model
 
-/** Registro del módulo grupos, tal como lo guarda el servidor (tabla grupos). */
 data class Grupo(
     val id: Int,
     val nombre: String,
@@ -14,7 +13,6 @@ data class Grupo(
     val actualizadoEn: String
 )
 
-/** Lo que se envía al crear o editar (POST y PUT). */
 data class GrupoInput(
     val nombre: String,
     val jornada: String,

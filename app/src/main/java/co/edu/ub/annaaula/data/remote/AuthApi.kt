@@ -17,12 +17,7 @@ import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
 
-/**
- * Autenticación (módulo de ingreso). El token de la sesión lo agrega AutorizacionInterceptor
- * a cada petición, excepto al cerrar la sesión anterior.
- */
 interface AuthApi {
-    // ---------- Ingreso (sin sesión) ----------
     @GET("api/v1/auth/estudiantes")
     suspend fun estudiantes(): List<EstudianteIngresoResponse>
 
@@ -32,7 +27,6 @@ interface AuthApi {
     @POST("api/v1/auth/login")
     suspend fun login(@Body cuerpo: LoginRequest): SesionResponse
 
-    // ---------- Sesión abierta ----------
     @GET("api/v1/auth/sesion")
     suspend fun sesion(): SesionResponse
 
@@ -42,7 +36,6 @@ interface AuthApi {
     @PUT("api/v1/auth/clave")
     suspend fun cambiarClave(@Body cuerpo: CambiarClaveRequest): SesionResponse
 
-    // ---------- Cuentas de los docentes (solo administrador) ----------
     @GET("api/v1/auth/usuarios")
     suspend fun cuentas(): List<CuentaResponse>
 

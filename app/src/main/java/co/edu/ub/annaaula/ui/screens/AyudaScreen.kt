@@ -19,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.TarjetaAula
 
-/** Preguntas frecuentes sobre cómo funciona Anna IA en la escuela. */
 private val ayuda = listOf(
     "¿Anna IA funciona sin internet?" to "Sí. El modelo y la biblioteca están en el servidor de la escuela.",
     "¿Cómo me conecto a Anna IA?" to "Conéctate al Wi-Fi del aula que te indique tu docente.",
@@ -43,7 +42,6 @@ fun AyudaScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             ayuda.forEach { (titulo, contenido) ->
-                // Cada pregunta se abre y se cierra al tocarla.
                 var abierta by rememberSaveable { mutableStateOf(false) }
                 TarjetaAula(onClick = { abierta = !abierta }) {
                     Text(titulo, fontWeight = FontWeight.Bold)

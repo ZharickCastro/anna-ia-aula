@@ -1,6 +1,5 @@
 package co.edu.ub.annaaula.domain.model
 
-/** Registro del módulo tareas, tal como lo guarda el servidor (tabla tareas). */
 data class Tarea(
     val id: Int,
     val titulo: String,
@@ -18,7 +17,6 @@ data class Tarea(
     val actualizadoEn: String
 )
 
-/** Lo que se envía al crear o editar (POST y PUT). */
 data class TareaInput(
     val titulo: String,
     val descripcion: String?,

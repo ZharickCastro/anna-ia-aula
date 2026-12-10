@@ -6,10 +6,6 @@ import java.net.SocketTimeoutException
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
 
-/**
- * Mensaje para la persona a partir de un error de red. El servidor responde los errores como
- * { "error": "El campo Nombre es obligatorio" }: se muestra ese texto tal cual.
- */
 fun Throwable.mensajeUsuario(): String = when (this) {
     is CancellationException -> throw this
     is HttpException -> {

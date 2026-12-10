@@ -17,11 +17,6 @@ import co.edu.ub.annaaula.ui.state.TipoCampo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
-/**
- * ViewModel del módulo Docentes: CRUD completo contra /api/v1/docentes.
- * Hereda de CrudViewModel (la lógica común de cargar, buscar, guardar y eliminar)
- * y aquí solo se dice lo propio de este módulo.
- */
 @HiltViewModel
 class DocentesViewModel @Inject constructor(
     private val listarDocentes: ListarDocentesUseCase,
@@ -34,7 +29,6 @@ class DocentesViewModel @Inject constructor(
     private val listarTareas: ListarTareasUseCase
 ) : CrudViewModel<Docente>() {
 
-    // 1) Campos del formulario de crear / editar (qué se pide y de qué tipo).
     override val campos = listOf(
         CampoForm("nombre", "Nombre", TipoCampo.TEXTO, requerido = true),
         CampoForm("documento", "Documento", TipoCampo.TEXTO, requerido = true),
@@ -43,7 +37,6 @@ class DocentesViewModel @Inject constructor(
         CampoForm("escuelaId", "Escuela", TipoCampo.FK, requerido = true)
     )
 
-    // 2) Las 5 operaciones CRUD: cada una llama a su caso de uso (y este a la API).
     override suspend fun listar(busqueda: String) =
         listarDocentes(if (busqueda.isBlank()) emptyMap() else mapOf("q" to busqueda))
 
@@ -55,7 +48,6 @@ class DocentesViewModel @Inject constructor(
 
     override suspend fun eliminarRegistro(id: Int) = eliminarDocente(id)
 
-    // 3) Pasa lo escrito en el formulario (texto) al modelo que se envía al servidor.
     private fun aInput(valores: Map<String, String>) = DocenteInput(
         nombre = valores.texto("nombre"),
         documento = valores.texto("documento"),
@@ -64,7 +56,6 @@ class DocentesViewModel @Inject constructor(
         escuelaId = valores.entero("escuelaId")
     )
 
-    // 4) Cómo se muestra un registro: en la lista, en el título y en las filas del detalle.
     override fun idDe(item: Docente) = item.id
     override fun resumen(item: Docente) = item.resumen()
     override fun tituloDe(item: Docente) = item.nombre
@@ -79,7 +70,6 @@ class DocentesViewModel @Inject constructor(
         "Actualizado" to item.actualizadoEn.soloFecha()
     )
 
-    // 5) Al editar: llena el formulario con los datos que ya tiene el registro.
     override fun valoresDe(item: Docente) = mapOf(
         "nombre" to item.nombre,
         "documento" to item.documento,
@@ -88,13 +78,10 @@ class DocentesViewModel @Inject constructor(
         "escuelaId" to item.escuelaId.toString()
     )
 
-    // Selectores: registros reales de los otros módulos.
-    // 6) Opciones de los selectores de llave foránea, leídas de los otros módulos.
     override suspend fun opcionesFormulario() = mapOf(
         "escuelaId" to listarEscuelas().map { Opcion(it.id, it.nombre) }
     )
 
-    // Lo que depende de este registro (por eso el servidor no deja borrarlo mientras exista).
     override suspend fun relacionados(id: Int) = listOf(
         SeccionRelacionada("Grupos", "grupos", listarGrupos(mapOf("docenteId" to id.toString())).map { it.resumen() }),
         SeccionRelacionada("Tareas", "tareas", listarTareas(mapOf("docenteId" to id.toString())).map { it.resumen() })

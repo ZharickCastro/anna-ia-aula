@@ -10,10 +10,6 @@ import com.google.gson.Gson
 import javax.inject.Inject
 import retrofit2.HttpException
 
-/**
- * Pide GET /health. Con 200 (todo encendido) el JSON viene en body(); con 503 (algo apagado)
- * viene en errorBody(), y se lee con Gson. Si no hay conexión, Retrofit lanza IOException.
- */
 class ServidorRepositoryImpl @Inject constructor(
     private val api: ServidorApi,
     private val gson: Gson

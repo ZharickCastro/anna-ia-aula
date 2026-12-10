@@ -50,14 +50,6 @@ import co.edu.ub.annaaula.ui.theme.Naranja
 import co.edu.ub.annaaula.ui.theme.NaranjaClaro
 import co.edu.ub.annaaula.ui.theme.Verde
 
-/**
- * Pantalla de inicio (une el diseño de Ronaldo con los módulos):
- *  - saludo de Anna con el nombre de quien entró,
- *  - accesos rápidos (chat, biblioteca, mis consultas o panel docente),
- *  - preguntas para empezar, que abren el chat con la pregunta escrita,
- *  - "Gestión del aula" (solo docente y administrador): los 7 módulos en una cuadrícula de 2 columnas.
- * El menú ☰ de la barra lleva a todas las secciones y a Salir.
- */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun InicioScreen(
@@ -90,7 +82,6 @@ fun InicioScreen(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // span = 2: ocupa todo el ancho
             item(span = { GridItemSpan(2) }) { SaludoAnna(nombre) { onDestino(DestinoMenu.CHAT) } }
 
             item(span = { GridItemSpan(2) }) { Titulo("Accesos rápidos") }
@@ -98,7 +89,6 @@ fun InicioScreen(
                 AccesoRapido(DestinoMenu.BIBLIOTECA, "Contenido por materia, sin conexión.") { onDestino(DestinoMenu.BIBLIOTECA) }
             }
             item {
-                // Cada rol ve su acceso: historial (estudiante), panel (docente) o cuentas (administrador).
                 val (destino, detalle) = when {
                     esEstudiante -> DestinoMenu.MIS_CONSULTAS to "Tu historial de preguntas."
                     esAdmin -> DestinoMenu.CUENTAS to "Usuarios y contraseñas de los docentes."
@@ -116,7 +106,6 @@ fun InicioScreen(
                 }
             }
 
-            // Gestión del aula: solo docentes y administrador (el servidor tampoco deja a un estudiante).
             if (!esEstudiante) {
                 item(span = { GridItemSpan(2) }) { Titulo("Gestión del aula") }
                 items(modulos, key = { it.ruta }, span = { modulo ->
@@ -138,7 +127,6 @@ private fun Titulo(texto: String) {
     Text(texto, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
 }
 
-/** Acceso rápido a una sección del aula. */
 @Composable
 private fun AccesoRapido(destino: DestinoMenu, detalle: String, onClick: () -> Unit) {
     TarjetaAula(onClick = onClick) {
@@ -148,7 +136,6 @@ private fun AccesoRapido(destino: DestinoMenu, detalle: String, onClick: () -> U
     }
 }
 
-/** Saludo con el logo de Anna IA y el nombre de quien entró en círculo sobre un degradado claro (contrasta con la barra naranja). */
 @Composable
 private fun SaludoAnna(nombre: String, onPreguntar: () -> Unit) {
     Row(
@@ -181,7 +168,6 @@ private fun SaludoAnna(nombre: String, onPreguntar: () -> Unit) {
     }
 }
 
-/** Tarjeta de un módulo: ilustración arriba (recortada con Crop) y el ícono, título y descripción abajo. */
 @Composable
 private fun TarjetaModulo(modulo: InfoModulo, onClick: () -> Unit) {
     Card(
@@ -207,7 +193,7 @@ private fun TarjetaModulo(modulo: InfoModulo, onClick: () -> Unit) {
                 modulo.descripcion,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                minLines = 2,   // misma altura en todas las tarjetas
+                minLines = 2,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -215,7 +201,6 @@ private fun TarjetaModulo(modulo: InfoModulo, onClick: () -> Unit) {
     }
 }
 
-/** Tarjeta destacada de Consultas a Anna: la cara de Anna y un fondo verde claro. */
 @Composable
 private fun TarjetaConsultas(modulo: InfoModulo, onClick: () -> Unit) {
     Card(
@@ -239,7 +224,6 @@ private fun TarjetaConsultas(modulo: InfoModulo, onClick: () -> Unit) {
                         .clip(CircleShape)
                         .border(3.dp, Verde, CircleShape)
                 )
-                // Puntico verde de "en línea": Anna está disponible en la red de la escuela
                 Box(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)

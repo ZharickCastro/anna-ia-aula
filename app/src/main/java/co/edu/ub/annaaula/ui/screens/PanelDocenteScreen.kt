@@ -30,7 +30,6 @@ import co.edu.ub.annaaula.ui.theme.Turquesa
 import co.edu.ub.annaaula.ui.theme.Verde
 import co.edu.ub.annaaula.ui.viewModel.resumen
 
-/** Panel docente: qué preguntó su grupo y qué no pudo responder Anna, con datos del servidor. */
 @Composable
 fun PanelDocenteScreen(
     uiState: PanelDocenteUiState,
@@ -55,7 +54,6 @@ fun PanelDocenteScreen(
             uiState.error?.let { item { MensajeError(it, onRetry) } }
 
             if (!uiState.cargando && uiState.error == null) {
-                // Los números del panel, de 2 en 2.
                 item {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Numero(uiState.consultas.size, "Consultas del grupo", Naranja, Modifier.weight(1f))
@@ -102,7 +100,6 @@ fun PanelDocenteScreen(
     }
 }
 
-/** Tarjeta con un número grande y lo que significa. */
 @Composable
 private fun Numero(valor: Int, texto: String, color: Color, modifier: Modifier = Modifier) {
     TarjetaAula(modifier) {

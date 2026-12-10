@@ -18,10 +18,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * Cuentas de los docentes (registro y recuperación de contraseña sin internet):
- * el administrador crea la cuenta de cada docente y le restablece la contraseña si la olvida.
- */
 @HiltViewModel
 class CuentasViewModel @Inject constructor(
     private val listarCuentas: ListarCuentasUseCase,
@@ -38,7 +34,6 @@ class CuentasViewModel @Inject constructor(
         cargar()
     }
 
-    // 1) Cuentas existentes y docentes que todavía no tienen cuenta.
     fun cargar() = viewModelScope.launch {
         _uiState.update { it.copy(cargando = true, error = null) }
         try {
@@ -51,7 +46,6 @@ class CuentasViewModel @Inject constructor(
         }
     }
 
-    // 2) Crear la cuenta de un docente. onListo cierra el diálogo.
     fun crear(usuario: String, clave: String, docenteId: Int?, onListo: () -> Unit) {
         val error = when {
             docenteId == null -> "Elige el docente"
@@ -66,13 +60,11 @@ class CuentasViewModel @Inject constructor(
         }
     }
 
-    // 3) Restablecer la contraseña (también desbloquea la cuenta y cierra sus sesiones).
     fun restablecer(id: Int, clave: String, onListo: () -> Unit) {
         errorDeClave(clave)?.let { e -> _uiState.update { it.copy(errorDialogo = e) }; return }
         guardar("Contraseña restablecida. Entrégasela al docente en persona.", onListo) { restablecerClave(id, clave) }
     }
 
-    // 4) Eliminar una cuenta (el docente sigue registrado; solo pierde el acceso).
     fun eliminar(id: Int) = guardar("Cuenta eliminada", {}) { eliminarCuenta(id) }
 
     fun limpiarDialogo() = _uiState.update { it.copy(errorDialogo = null) }

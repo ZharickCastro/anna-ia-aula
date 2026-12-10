@@ -49,7 +49,6 @@ import co.edu.ub.annaaula.R
 import co.edu.ub.annaaula.ui.theme.BordeArena
 import co.edu.ub.annaaula.ui.theme.Tinta
 
-/** Franja con el tejido wayúu (diseño de Ronaldo), para adornar tarjetas y encabezados. */
 @Composable
 fun Tejido(modifier: Modifier = Modifier) {
     Image(
@@ -60,7 +59,6 @@ fun Tejido(modifier: Modifier = Modifier) {
     )
 }
 
-/** Tarjeta blanca con borde de arena y el tejido arriba. */
 @Composable
 fun TarjetaAula(
     modifier: Modifier = Modifier,
@@ -84,7 +82,6 @@ fun TarjetaAula(
     }
 }
 
-/** Destinos del menú de la barra superior. */
 enum class DestinoMenu(val texto: String, val icono: ImageVector) {
     CHAT("Preguntar a Anna", Icons.Outlined.AutoAwesome),
     BIBLIOTECA("Biblioteca", Icons.AutoMirrored.Outlined.MenuBook),
@@ -98,11 +95,6 @@ enum class DestinoMenu(val texto: String, val icono: ImageVector) {
     SALIR("Salir", Icons.AutoMirrored.Outlined.Logout)
 }
 
-/**
- * Menú (☰) de la barra superior, según el rol:
- * estudiante -> Mis consultas · docente -> Panel docente y Cambiar contraseña ·
- * administrador -> Cuentas de docentes y Cambiar contraseña.
- */
 @Composable
 fun MenuAnna(esEstudiante: Boolean, esAdmin: Boolean, onDestino: (DestinoMenu) -> Unit) {
     var abierto by remember { mutableStateOf(false) }
@@ -134,10 +126,6 @@ fun MenuAnna(esEstudiante: Boolean, esAdmin: Boolean, onDestino: (DestinoMenu) -
     }
 }
 
-/**
- * Campo de contraseña: se ve con puntos y tiene un ojo para mostrarla.
- * KeyboardType.Password evita que el teclado la guarde o la sugiera.
- */
 @Composable
 fun CampoClave(valor: String, onCambio: (String) -> Unit, etiqueta: String, modifier: Modifier = Modifier) {
     var visible by remember { mutableStateOf(false) }

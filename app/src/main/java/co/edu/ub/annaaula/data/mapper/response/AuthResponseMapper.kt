@@ -8,7 +8,6 @@ import co.edu.ub.annaaula.domain.model.EstudianteIngreso
 import co.edu.ub.annaaula.domain.model.RolUsuario
 import co.edu.ub.annaaula.domain.model.Sesion
 
-/** "admin" / "docente" / "estudiante" del servidor -> RolUsuario de la app. */
 fun rolDe(texto: String) = when (texto) {
     "admin" -> RolUsuario.ADMIN
     "docente" -> RolUsuario.DOCENTE

@@ -40,10 +40,6 @@ import co.edu.ub.annaaula.ui.components.Cargando
 import co.edu.ub.annaaula.ui.components.MensajeError
 import co.edu.ub.annaaula.ui.components.Selector
 
-/**
- * Formulario para crear o editar. Los campos se arman con la lista de CampoForm del módulo.
- * Arriba se ve la ilustración del módulo en círculo; mientras se guarda, también.
- */
 @Composable
 fun FormularioScreen(
     info: InfoModulo,
@@ -107,7 +103,6 @@ fun FormularioScreen(
             uiState.errorFormulario?.let { MensajeError(it) }
 
             if (uiState.guardando) {
-                // En consultas se ve la cara de Anna mientras "piensa" la respuesta.
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     ImagenCircular(info.imagen, 56.dp)
                     Column(Modifier.weight(1f)) { Cargando(textoGuardando) }
@@ -123,7 +118,6 @@ fun FormularioScreen(
     }
 }
 
-/** Imagen recortada en círculo (clip + CircleShape), como los avatares de la galería. */
 @Composable
 private fun ImagenCircular(@DrawableRes imagen: Int, tamano: Dp) {
     Image(
