@@ -12,6 +12,7 @@ Abre **Anna IA Aula** en el teléfono. Para usar también el botón Run de Andro
 
 | Entrada | Datos de la base de demostración |
 |---|---|
+| Administrador de prueba (pestaña Docente) | Usuario `admin` · contraseña `admin` |
 | Docente | Usuario `docente.demo` · contraseña `AnnaAula2026` |
 | Estudiante | Selecciona **Ana Aula**, del grupo **Sexto A** |
 

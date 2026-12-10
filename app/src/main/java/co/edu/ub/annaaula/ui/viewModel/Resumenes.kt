@@ -67,6 +67,7 @@ fun Materia.resumen() = Resumen(
 fun imagenDeMateria(nombre: String): Int? {
     val n = nombre.lowercase()
     return when {
+        "wayúu" in n || "wayuu" in n -> R.drawable.img_wayuu
         "matem" in n -> R.drawable.img_matematicas
         "cienc" in n || "natural" in n -> R.drawable.img_ciencias
         "histor" in n || "social" in n -> R.drawable.img_historia
