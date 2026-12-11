@@ -31,9 +31,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.navigation.InfoModulo
-import co.edu.ub.annaaula.state.CampoForm
-import co.edu.ub.annaaula.state.CrudUiState
-import co.edu.ub.annaaula.state.TipoCampo
+import co.edu.ub.annaaula.ui.state.CampoForm
+import co.edu.ub.annaaula.ui.state.CrudUiState
+import co.edu.ub.annaaula.ui.state.TipoCampo
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.CampoTexto
 import co.edu.ub.annaaula.ui.components.Cargando

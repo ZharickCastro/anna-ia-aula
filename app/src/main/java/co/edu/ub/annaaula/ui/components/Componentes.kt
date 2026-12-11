@@ -52,7 +52,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import co.edu.ub.annaaula.state.Resumen
+import co.edu.ub.annaaula.ui.state.Resumen
 import co.edu.ub.annaaula.ui.theme.Naranja
 
 /**
@@ -126,7 +126,7 @@ fun Etiqueta(texto: String, color: Color = MaterialTheme.colorScheme.secondary) 
         fontWeight = FontWeight.Bold,
         style = MaterialTheme.typography.labelMedium,
         modifier = Modifier
-            .border(1.dp, color, RoundedCornerShape(8.dp))
+            .background(color.copy(alpha = 0.10f), RoundedCornerShape(12.dp))
             .padding(horizontal = 8.dp, vertical = 2.dp)
     )
 }
@@ -146,25 +146,35 @@ fun BotonOpcion(texto: String, seleccionado: Boolean, onClick: () -> Unit) {
  * icono = ícono del módulo, se usa si el registro no tiene ni imagen ni título.
  */
 @Composable
-fun TarjetaResumen(item: Resumen, icono: ImageVector? = null, onClick: () -> Unit) {
+fun TarjetaResumen(item: Resumen, icono: ImageVector? = null, @DrawableRes imagenModulo: Int? = null, onClick: () -> Unit) {
     Card(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.20f))
     ) {
         Row(
-            modifier = Modifier.padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.padding(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AvatarRegistro(item, icono)
+            val ilustracion = item.imagen ?: imagenModulo
+            if (ilustracion != null) {
+                Image(
+                    painter = painterResource(ilustracion),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(76.dp).clip(RoundedCornerShape(14.dp))
+                )
+            } else {
+                AvatarRegistro(item, icono, tamano = 60.dp)
+            }
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text(text = item.titulo, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(text = item.titulo, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (item.subtitulo.isNotBlank()) {
                     Text(
                         text = item.subtitulo,

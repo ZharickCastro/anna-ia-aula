@@ -4,10 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.edu.ub.annaaula.data.remote.mensajeUsuario
 import co.edu.ub.annaaula.domain.model.ConsultaInput
-import co.edu.ub.annaaula.domain.usecase.consultas.CrearConsultaUseCase
-import co.edu.ub.annaaula.domain.usecase.estudiantes.ListarEstudiantesUseCase
-import co.edu.ub.annaaula.state.ChatUiState
-import co.edu.ub.annaaula.state.Opcion
+import co.edu.ub.annaaula.domain.usercase.CrearConsultaUseCase
+import co.edu.ub.annaaula.domain.usercase.ListarEstudiantesUseCase
+import co.edu.ub.annaaula.ui.state.ChatUiState
+import co.edu.ub.annaaula.ui.state.Opcion
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -3,12 +3,12 @@ package co.edu.ub.annaaula.ui.viewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.edu.ub.annaaula.data.remote.mensajeUsuario
-import co.edu.ub.annaaula.state.CampoForm
-import co.edu.ub.annaaula.state.CrudUiState
-import co.edu.ub.annaaula.state.Opcion
-import co.edu.ub.annaaula.state.Resumen
-import co.edu.ub.annaaula.state.SeccionRelacionada
-import co.edu.ub.annaaula.state.TipoCampo
+import co.edu.ub.annaaula.ui.state.CampoForm
+import co.edu.ub.annaaula.ui.state.CrudUiState
+import co.edu.ub.annaaula.ui.state.Opcion
+import co.edu.ub.annaaula.ui.state.Resumen
+import co.edu.ub.annaaula.ui.state.SeccionRelacionada
+import co.edu.ub.annaaula.ui.state.TipoCampo
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -60,7 +60,7 @@ abstract class CrudViewModel<T> : ViewModel() {
             _uiState.update { it.copy(cargando = true, error = null) }
             try {
                 val items = listar(uiState.value.busqueda.trim())
-                _uiState.update { it.copy(lista = items.map(::resumen), cargando = false) }
+                _uiState.update { it.copy(lista = items.map(::resumen), cargando = false, error = null) }
             } catch (e: Exception) {
                 _uiState.update { it.copy(cargando = false, error = e.mensajeUsuario()) }
             }

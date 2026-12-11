@@ -1,5 +1,7 @@
 package co.edu.ub.annaaula.di
 
+import co.edu.ub.annaaula.data.remote.AuthApi
+import co.edu.ub.annaaula.data.remote.AutorizacionInterceptor
 import co.edu.ub.annaaula.data.remote.ConsultaApi
 import co.edu.ub.annaaula.data.remote.DocenteApi
 import co.edu.ub.annaaula.data.remote.EscuelaApi
@@ -34,7 +36,7 @@ object NetworkModule {
      * - Celular físico: la IP del PC en la red Wi-Fi del aula, ej. "http://192.168.1.10:3000/"
      *   (agrégala también en res/xml/network_security_config.xml).
      */
-    const val BASE_URL = "http://10.0.2.2:3000/"
+    val BASE_URL: String = co.edu.ub.annaaula.BuildConfig.URL_AULA
 
     @Provides
     @Singleton
@@ -43,7 +45,8 @@ object NetworkModule {
     // Anna IA corre en el procesador del PC: una consulta puede tardar más de un minuto.
     @Provides
     @Singleton
-    fun provideOkHttp(): OkHttpClient = OkHttpClient.Builder()
+    fun provideOkHttp(autorizacion: AutorizacionInterceptor): OkHttpClient = OkHttpClient.Builder()
+        .addInterceptor(autorizacion)   // agrega el token de la sesión a cada petición
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(180, TimeUnit.SECONDS)
         .writeTimeout(30, TimeUnit.SECONDS)
@@ -86,6 +89,11 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideTareaApi(retrofit: Retrofit): TareaApi = retrofit.create(TareaApi::class.java)
+
+    // Autenticación: ingreso, sesión y cuentas de los docentes.
+    @Provides
+    @Singleton
+    fun provideAuthApi(retrofit: Retrofit): AuthApi = retrofit.create(AuthApi::class.java)
 
     // Estado del servidor (GET /health), para la pantalla de Configuración.
     @Provides

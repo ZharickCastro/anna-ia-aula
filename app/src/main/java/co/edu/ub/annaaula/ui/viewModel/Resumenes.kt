@@ -10,7 +10,7 @@ import co.edu.ub.annaaula.domain.model.Estudiante
 import co.edu.ub.annaaula.domain.model.Grupo
 import co.edu.ub.annaaula.domain.model.Materia
 import co.edu.ub.annaaula.domain.model.Tarea
-import co.edu.ub.annaaula.state.Resumen
+import co.edu.ub.annaaula.ui.state.Resumen
 
 // Cómo se muestra cada registro en las listas (título, subtítulo y etiqueta de color).
 
@@ -67,6 +67,7 @@ fun Materia.resumen() = Resumen(
 fun imagenDeMateria(nombre: String): Int? {
     val n = nombre.lowercase()
     return when {
+        "wayúu" in n || "wayuu" in n -> R.drawable.img_wayuu
         "matem" in n -> R.drawable.img_matematicas
         "cienc" in n || "natural" in n -> R.drawable.img_ciencias
         "histor" in n || "social" in n -> R.drawable.img_historia

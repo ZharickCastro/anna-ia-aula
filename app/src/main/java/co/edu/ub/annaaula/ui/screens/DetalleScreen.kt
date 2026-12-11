@@ -35,7 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import co.edu.ub.annaaula.navigation.InfoModulo
 import co.edu.ub.annaaula.navigation.Modulos
-import co.edu.ub.annaaula.state.CrudUiState
+import co.edu.ub.annaaula.ui.state.CrudUiState
 import co.edu.ub.annaaula.ui.components.BarraSuperior
 import co.edu.ub.annaaula.ui.components.BurbujaAnna
 import co.edu.ub.annaaula.ui.components.Cargando
@@ -136,7 +136,7 @@ fun DetalleScreen(
                     }
                     if (seccion.items.isEmpty()) Text("Sin registros", color = MaterialTheme.colorScheme.outline)
                     seccion.items.forEach { item ->
-                        TarjetaResumen(item, otroModulo.icono) { onRelacionadoClick(seccion.modulo, item.id) }
+                        TarjetaResumen(item, otroModulo.icono, otroModulo.imagen) { onRelacionadoClick(seccion.modulo, item.id) }
                     }
                 }
             }
